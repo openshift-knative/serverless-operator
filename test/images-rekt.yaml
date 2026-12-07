@@ -1,2 +1,2 @@
-knative.dev/reconciler-test/cmd/eventshub: quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-test-eventshub@sha256:7dc0e62758cc268783787bb4b540c7b124d23b80a4d1f2e3b6b950eb723d176b
-knative.dev/eventing/cmd/heartbeats: quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-heartbeats@sha256:ce886704c8c7f961795156f9d9c15424ea9e11bb90105fd732ed2268ce854f2a
+knative.dev/reconciler-test/cmd/eventshub: quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-test-eventshub@sha256:ea45084cc81c15ff24ca2784be3ae148e5bd0bfd98db1cabbf462182d7ce466e
+knative.dev/eventing/cmd/heartbeats: quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-heartbeats@sha256:734fde6573c29e56683c2f5b480c2534e19f2d3fd082ff91d8d3aa6146a04daa
