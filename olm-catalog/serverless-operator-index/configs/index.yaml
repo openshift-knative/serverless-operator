@@ -3,6 +3,9 @@ schema: olm.channel
 name: stable
 package: serverless-operator
 entries:
+  - name: "serverless-operator.v1.37.5"
+    replaces: "serverless-operator.v1.37.4"
+    skipRange: ">1.37.4 <1.37.5"
   - name: "serverless-operator.v1.37.4"
     replaces: "serverless-operator.v1.37.3"
     skipRange: ">1.37.3 <1.37.4"
@@ -30,6 +33,9 @@ schema: olm.channel
 name: stable-1.37
 package: serverless-operator
 entries:
+  - name: "serverless-operator.v1.37.5"
+    replaces: "serverless-operator.v1.37.4"
+    skipRange: ">1.37.4 <1.37.5"
   - name: "serverless-operator.v1.37.4"
     replaces: "serverless-operator.v1.37.3"
     skipRange: ">1.37.3 <1.37.4"
