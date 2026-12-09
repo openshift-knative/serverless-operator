@@ -22,7 +22,7 @@ spec:
       value: ./olm-catalog/serverless-operator-index/v4.14
     - name: build-args
       value:
-        - VERSION=1.37.4
+        - VERSION=1.37.5
         - TAG=v1.17.0
         - CLI_ARTIFACTS=registry.redhat.io/openshift4/ose-cli-artifacts-rhel9:v4.16
         - GO_BUILDER=registry.redhat.io/openshift/golang-builder:golang-builder-v1.26-rhel9
@@ -51,7 +51,7 @@ spec:
     - name: additional-tags
       value:
         - $(context.pipelineRun.uid)-{{revision}}
-        - 1.37.4
+        - 1.37.5
         - latest
     - name: opm-args
       value:
