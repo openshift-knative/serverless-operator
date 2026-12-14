@@ -233,6 +233,121 @@ func TestKnativeKafkaReconcile(t *testing.T) {
 	}
 }
 
+// TestKnativeKafkaReconcileInDisallowedNamespace verifies that a KnativeKafka instance
+// created outside the required namespace (which the validating webhook normally prevents,
+// e.g. while it is down) is not reconciled and that deleting it does not remove the
+// resources of the legitimate instance in the required namespace.
+func TestKnativeKafkaReconcileInDisallowedNamespace(t *testing.T) {
+	attackerRequest := reconcile.Request{
+		NamespacedName: types.NamespacedName{Namespace: "attacker-ns", Name: "knative-kafka"},
+	}
+
+	t.Setenv("TEST_DEPRECATED_APIS_K8S_VERSION", "v1.24.0")
+	t.Setenv(requiredNsEnvName, "knative-eventing")
+
+	instance := makeCr(withChannelEnabled, withSourceEnabled)
+	instance.Namespace = attackerRequest.Namespace
+
+	cl := fake.NewClientBuilder().
+		WithObjects(instance).
+		WithStatusSubresource(&v1alpha1.KnativeKafka{}).
+		Build()
+
+	kafkaChannelManifest, err := mf.ManifestFrom(mf.Path("testdata/channel/eventing-kafka-channel.yaml"))
+	if err != nil {
+		t.Fatalf("failed to load KafkaChannel manifest: %v", err)
+	}
+
+	kafkaSourceManifest, err := mf.ManifestFrom(mf.Path("testdata/source/eventing-kafka-source.yaml"))
+	if err != nil {
+		t.Fatalf("failed to load KafkaSource manifest: %v", err)
+	}
+
+	r := &ReconcileKnativeKafka{
+		client:                  cl,
+		scheme:                  scheme.Scheme,
+		rawKafkaChannelManifest: kafkaChannelManifest,
+		rawKafkaSourceManifest:  kafkaSourceManifest,
+	}
+
+	// Reconcile must be a no-op for instances outside the required namespace.
+	if _, err := r.Reconcile(context.Background(), attackerRequest); err != nil {
+		t.Fatalf("reconcile: (%v)", err)
+	}
+
+	// No finalizer must have been added.
+	refetched := &v1alpha1.KnativeKafka{}
+	if err := cl.Get(context.TODO(), attackerRequest.NamespacedName, refetched); err != nil {
+		t.Fatalf("get: (%v)", err)
+	}
+	if len(refetched.GetFinalizers()) > 0 {
+		t.Errorf("expected no finalizers to be added, got: %v", refetched.GetFinalizers())
+	}
+
+	// No resources must have been created, neither in the required namespace nor in the
+	// attacker's namespace.
+	for _, d := range []types.NamespacedName{
+		{Name: "kafka-channel-dispatcher", Namespace: "knative-eventing"},
+		{Name: "kafka-channel-receiver", Namespace: "knative-eventing"},
+		{Name: "kafka-source-dispatcher", Namespace: "knative-eventing"},
+		{Name: "kafka-channel-dispatcher", Namespace: attackerRequest.Namespace},
+		{Name: "kafka-channel-receiver", Namespace: attackerRequest.Namespace},
+		{Name: "kafka-source-dispatcher", Namespace: attackerRequest.Namespace},
+	} {
+		if _, _, err := getPodTemplateSpec(cl, d); err == nil || !apierrors.IsNotFound(err) {
+			t.Errorf("expected resource %s not to exist, got: (%v)", d, err)
+		}
+	}
+
+	sm := &monitoringv1.ServiceMonitor{}
+	if err := cl.Get(context.TODO(), types.NamespacedName{Name: "kafka-channel-dispatcher-sm", Namespace: attackerRequest.Namespace}, sm); err == nil || !apierrors.IsNotFound(err) {
+		t.Errorf("expected no ServiceMonitor in %s, got: (%v)", attackerRequest.Namespace, err)
+	}
+
+	crb := &rbacv1.ClusterRoleBinding{}
+	if err := cl.Get(context.TODO(), types.NamespacedName{Name: "rbac-proxy-reviews-prom-rb-knative-kafka-channel-data-plane"}, crb); err == nil || !apierrors.IsNotFound(err) {
+		t.Errorf("expected no ClusterRoleBinding, got: (%v)", err)
+	}
+
+	// Simulate resources of the legitimate instance in the required namespace.
+	legitDeployment := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{
+		Name:      "kafka-channel-dispatcher",
+		Namespace: "knative-eventing",
+	}}
+	if err := cl.Create(context.TODO(), legitDeployment); err != nil {
+		t.Fatalf("create: (%v)", err)
+	}
+
+	// Deleting an instance outside the required namespace must strip the finalizer without
+	// running the regular cleanup logic.
+	cl = fake.NewClientBuilder().
+		WithObjects(legitDeployment).
+		WithObjects(makeCr(withDeletedIn(attackerRequest.Namespace), withFinalizer)).
+		WithStatusSubresource(&v1alpha1.KnativeKafka{}).
+		Build()
+	r.client = cl
+
+	if _, err := r.Reconcile(context.Background(), attackerRequest); err != nil {
+		t.Fatalf("reconcile: (%v)", err)
+	}
+
+	refetched = &v1alpha1.KnativeKafka{}
+	err = cl.Get(context.TODO(), attackerRequest.NamespacedName, refetched)
+	if err != nil {
+		// The finalizer was removed, so the object can be garbage collected.
+		if !apierrors.IsNotFound(err) {
+			t.Fatalf("get: (%v)", err)
+		}
+	} else {
+		assert.Empty(t, refetched.GetFinalizers())
+	}
+
+	// The resources of the legitimate instance must not have been deleted.
+	if _, _, err := getPodTemplateSpec(cl, types.NamespacedName{Name: legitDeployment.Name, Namespace: legitDeployment.Namespace}); err != nil {
+		t.Errorf("expected resource of the legitimate instance to still exist, got: (%v)", err)
+	}
+}
+
 func getPodTemplateSpec(cl client.WithWatch, d types.NamespacedName) (client.Object, *corev1.PodTemplateSpec, error) {
 	deployment := &appsv1.Deployment{}
 	err := cl.Get(context.TODO(), d, deployment)
@@ -722,6 +837,18 @@ func withDeleted(kk *v1alpha1.KnativeKafka) {
 	t := metav1.NewTime(time.Now())
 	kk.ObjectMeta.DeletionTimestamp = &t
 	kk.Finalizers = []string{"finalizer"}
+}
+
+func withDeletedIn(namespace string) func(*v1alpha1.KnativeKafka) {
+	return func(kk *v1alpha1.KnativeKafka) {
+		t := metav1.NewTime(time.Now())
+		kk.ObjectMeta.DeletionTimestamp = &t
+		kk.Namespace = namespace
+	}
+}
+
+func withFinalizer(kk *v1alpha1.KnativeKafka) {
+	kk.Finalizers = []string{finalizerName}
 }
 
 func withKubeRbacProxyDeploymentOverride(kk *v1alpha1.KnativeKafka) {
