@@ -264,6 +264,14 @@ func (r *ReconcileKnativeKafka) Reconcile(ctx context.Context, request reconcile
 			// legitimate KnativeKafka instance in the required namespace.
 			return reconcile.Result{}, r.removeFinalizer(original)
 		}
+
+		// Mark the instance as failed so it is visible why it is not being reconciled,
+		// instead of silently ignoring it.
+		original.Status.InitializeConditions()
+		original.Status.MarkInstallFailed(fmt.Sprintf("KnativeKafka may only be created in %q namespace", requiredNs))
+		if err := r.client.Status().Update(context.TODO(), original); err != nil {
+			return reconcile.Result{}, fmt.Errorf("failed to update status: %w", err)
+		}
 		return reconcile.Result{}, nil
 	}
 

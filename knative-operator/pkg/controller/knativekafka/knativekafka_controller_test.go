@@ -275,13 +275,19 @@ func TestKnativeKafkaReconcileInDisallowedNamespace(t *testing.T) {
 		t.Fatalf("reconcile: (%v)", err)
 	}
 
-	// No finalizer must have been added.
+	// No finalizer must have been added and the instance must be marked as failed.
 	refetched := &v1alpha1.KnativeKafka{}
 	if err := cl.Get(context.TODO(), attackerRequest.NamespacedName, refetched); err != nil {
 		t.Fatalf("get: (%v)", err)
 	}
 	if len(refetched.GetFinalizers()) > 0 {
 		t.Errorf("expected no finalizers to be added, got: %v", refetched.GetFinalizers())
+	}
+	assert.False(t, refetched.Status.IsReady())
+	cond := refetched.Status.GetCondition("InstallSucceeded")
+	if assert.NotNil(t, cond) {
+		assert.False(t, cond.IsTrue())
+		assert.Contains(t, cond.Message, `KnativeKafka may only be created in "knative-eventing" namespace`)
 	}
 
 	// No resources must have been created, neither in the required namespace nor in the
