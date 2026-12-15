@@ -98,6 +98,9 @@ func (fe *FeatureWithEnvironment) PreUpgrade() pkgupgrade.Operation {
 func (fe *FeatureWithEnvironment) PostUpgrade() pkgupgrade.Operation {
 	return pkgupgrade.NewOperation(fe.Feature.Name, func(c pkgupgrade.Context) {
 		c.T.Parallel()
+		if fe.Context == nil {
+			c.T.Fatalf("Environment for feature %q was not created (its PreUpgrade tests never ran)", fe.Feature.Name)
+		}
 		requirements := filterStepTimings(fe.Feature.Steps, feature.Requirement)
 		for _, r := range requirements {
 			r.Fn(fe.Context, c.T)
@@ -112,6 +115,9 @@ func (fe *FeatureWithEnvironment) PostUpgrade() pkgupgrade.Operation {
 func (fe *FeatureWithEnvironment) PostDowngrade() pkgupgrade.Operation {
 	return pkgupgrade.NewOperation(fe.Feature.Name, func(c pkgupgrade.Context) {
 		c.T.Parallel()
+		if fe.Context == nil {
+			c.T.Fatalf("Environment for feature %q was not created (its PreUpgrade tests never ran)", fe.Feature.Name)
+		}
 		requirements := filterStepTimings(fe.Feature.Steps, feature.Requirement)
 		for _, r := range requirements {
 			r.Fn(fe.Context, c.T)
@@ -169,17 +175,22 @@ func filterStepTimings(steps []feature.Step, timing feature.Timing) []feature.St
 
 func (fg FeatureWithEnvironmentGroup) Split(parts int) []FeatureWithEnvironmentGroup {
 	groups := make([]FeatureWithEnvironmentGroup, 0, parts)
+	if parts <= 0 {
+		return append(groups, fg)
+	}
 
 	size := len(fg) / parts
-	var j int
-	for i := 0; i < len(fg); i += size {
-		j += size
-		if j+size > len(fg) {
+	for i := 0; i < parts; i++ {
+		start := i * size
+		end := start + size
+		if i == parts-1 {
 			// Squeeze the remainder into the last group.
-			groups = append(groups, fg[i:])
-			break
+			end = len(fg)
 		}
-		groups = append(groups, fg[i:j])
+		if start > len(fg) {
+			start = len(fg)
+		}
+		groups = append(groups, fg[start:end])
 	}
 
 	return groups
