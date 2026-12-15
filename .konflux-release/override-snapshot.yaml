@@ -332,7 +332,7 @@ spec:
           revision: "68349837ee32d317b23c53eeebbe10731cce5d0a"
           dockerfileUrl: "openshift-knative-operator/Dockerfile"
     - name: "serverless-bundle-138"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-138/serverless-bundle@sha256:c8a1da221e0860e0079bb4b44e7d6bd8f9ee525a64f6c41997171bd99a89e0c3"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-138/serverless-bundle@sha256:b5fc94a3ac89ae7632e9c355c349e845aae2eb4ee1f5361a2b93aa632ff79405"
       source:
         git:
           url: "https://github.com/openshift-knative/serverless-operator"
