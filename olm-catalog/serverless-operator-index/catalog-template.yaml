@@ -555,6 +555,9 @@ entries:
       - name: serverless-operator.v1.37.3
         replaces: serverless-operator.v1.37.2
         skipRange: '>1.37.2 <1.37.3'
+      - name: serverless-operator.v1.37.4
+        replaces: serverless-operator.v1.37.3
+        skipRange: '>1.37.3 <1.37.4'
     name: stable-1.37
     package: serverless-operator
     schema: olm.channel
@@ -618,8 +621,10 @@ entries:
     schema: olm.bundle
   - image: registry.redhat.io/openshift-serverless-1/serverless-operator-bundle@sha256:02a82a56ecdb162bc6a1ac430dd15d8ca0b2461296084f1dee458f48194b7857
     schema: olm.bundle
+  - image: registry.redhat.io/openshift-serverless-1/serverless-operator-bundle@sha256:b1fa9c7bc129df631b79bb43e5929690671986d07947f1a9063dde66e93e7dc7
+    schema: olm.bundle
   - schema: olm.bundle
-    image: quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-138/serverless-bundle@sha256:ee664b4bb22b90bed58aee48d70dd9bf409cf6d81b8cbebb66e0c6a7b2d68a8c
+    image: quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-138/serverless-bundle@sha256:3f82b944519a04fa6ee84ceefc93ad9086cb93b4a329ea1e40ed75ae9193535b
   - entries:
       - name: serverless-operator.v1.20.0
         replaces: serverless-operator.v1.19.0
