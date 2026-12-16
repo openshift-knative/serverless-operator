@@ -43,6 +43,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/handler"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/manager"
+	"sigs.k8s.io/controller-runtime/pkg/predicate"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
 	serverlessoperatorv1alpha1 "github.com/openshift-knative/serverless-operator/knative-operator/pkg/apis/operator/v1alpha1"
@@ -56,6 +57,8 @@ const (
 	// DO NOT change to something else in the future!
 	// This needs to remain "knative-kafka-openshift" to be compatible with earlier versions in the future versions.
 	finalizerName = "knative-kafka-openshift"
+
+	requiredNsEnvName = "REQUIRED_KAFKA_NAMESPACE"
 )
 
 var (
@@ -127,8 +130,15 @@ func add(mgr manager.Manager, r *ReconcileKnativeKafka) error {
 		return err
 	}
 
-	// Watch for changes to primary resource KnativeKafka
-	err = c.Watch(source.Kind(mgr.GetCache(), &serverlessoperatorv1alpha1.KnativeKafka{}, &handler.TypedEnqueueRequestForObject[*serverlessoperatorv1alpha1.KnativeKafka]{}))
+	// Watch for changes to primary resource KnativeKafka. Only watch instances in the
+	// required namespace (if set), like the KnativeServing and KnativeEventing controllers do.
+	requiredNs := os.Getenv(requiredNsEnvName)
+	err = c.Watch(source.Kind(mgr.GetCache(), &serverlessoperatorv1alpha1.KnativeKafka{}, &handler.TypedEnqueueRequestForObject[*serverlessoperatorv1alpha1.KnativeKafka]{}, predicate.NewTypedPredicateFuncs(func(obj *serverlessoperatorv1alpha1.KnativeKafka) bool {
+		if requiredNs == "" {
+			return true
+		}
+		return obj.GetNamespace() == requiredNs
+	})))
 	if err != nil {
 		return err
 	}
@@ -237,6 +247,32 @@ func (r *ReconcileKnativeKafka) Reconcile(ctx context.Context, request reconcile
 		}
 		// Error reading the object - requeue the request.
 		return reconcile.Result{}, err
+	}
+
+	// The validating webhook usually rejects KnativeKafka instances outside the required
+	// namespace, but if the webhook is unavailable (e.g. during an outage or upgrade), such
+	// an instance may still exist. Guard reconciliation as well: reconciling an instance in
+	// a foreign namespace would create cluster-scoped resources and resources in
+	// knative-eventing based on untrusted input.
+	if requiredNs, required := os.LookupEnv(requiredNsEnvName); required && original.Namespace != requiredNs {
+		log.Info("Ignoring KnativeKafka in a disallowed namespace",
+			"Request.Namespace", request.Namespace, "Request.Name", request.Name,
+			"RequiredNamespace", requiredNs)
+		if original.GetDeletionTimestamp() != nil {
+			// Strip our finalizer (if present) so that the instance can be deleted. Do not
+			// run the regular cleanup logic, as it would delete the resources of the
+			// legitimate KnativeKafka instance in the required namespace.
+			return reconcile.Result{}, r.removeFinalizer(original)
+		}
+
+		// Mark the instance as failed so it is visible why it is not being reconciled,
+		// instead of silently ignoring it.
+		original.Status.InitializeConditions()
+		original.Status.MarkInstallFailed(fmt.Sprintf("KnativeKafka may only be created in %q namespace", requiredNs))
+		if err := r.client.Status().Update(context.TODO(), original); err != nil {
+			return reconcile.Result{}, fmt.Errorf("failed to update status: %w", err)
+		}
+		return reconcile.Result{}, nil
 	}
 
 	// check for deletion
@@ -511,6 +547,23 @@ func isStatefulSetAvailable(ss *appsv1.StatefulSet) bool {
 		return ss.Status.ReadyReplicas >= 1
 	}
 	return *ss.Spec.Replicas == ss.Status.ReadyReplicas
+}
+
+// removeFinalizer removes the finalizer from a KnativeKafka instance without running the
+// regular cleanup logic. It is used for instances in unexpected namespaces, where the
+// cleanup logic must not run, as it would delete the resources of the legitimate
+// KnativeKafka instance in the required namespace.
+func (r *ReconcileKnativeKafka) removeFinalizer(instance *serverlessoperatorv1alpha1.KnativeKafka) error {
+	finalizers := sets.New[string](instance.GetFinalizers()...)
+	if !finalizers.Has(finalizerName) {
+		log.Info("Finalizer has already been removed, nothing to do")
+		return nil
+	}
+
+	log.Info("Removing finalizer")
+	finalizers.Delete(finalizerName)
+	instance.SetFinalizers(sets.List(finalizers))
+	return r.client.Update(context.TODO(), instance)
 }
 
 // general clean-up. required for the resources that cannot be garbage collected with the owner reference mechanism
