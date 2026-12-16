@@ -112,11 +112,13 @@ func TestKitchensink(t *testing.T) {
 	rnd := rand.New(source)
 	rnd.Shuffle(len(featureGroup), func(i, j int) { featureGroup[i], featureGroup[j] = featureGroup[j], featureGroup[i] })
 
-	// Split features across upgrades.
-	groups := featureGroup.Split(len(csvs))
-
 	// The oldest version is already installed, skip it.
 	csvs = csvs[1:]
+
+	// Split features across upgrades (one group per upgrade step, the last
+	// group also gets the remainder, its pre-upgrade tests run at the last
+	// upgrade step, together with post-upgrade tests for all features).
+	groups := featureGroup.Split(len(csvs))
 
 	for i, csv := range csvs {
 		_, toVersion, _ := strings.Cut(csv, ".")
