@@ -207,7 +207,7 @@ spec:
       - name: name
         value: prefetch-dependencies-oci-ta
       - name: bundle
-        value: quay.io/konflux-ci/tekton-catalog/task-prefetch-dependencies-oci-ta:0.12.2@sha256:0972196331061c0ab5f70c1fb50ea3eb82640a59c8d454f01b2cad165cdc1047
+        value: quay.io/konflux-ci/tekton-catalog/task-prefetch-dependencies-oci-ta:0.13.0@sha256:5b3d721afa9f0bf9dc1691b73a71f13021352027ec2557420d10944dd9117f07
       - name: kind
         value: task
       resolver: bundles
@@ -434,7 +434,7 @@ spec:
       - name: name
         value: fbc-fips-check-oci-ta
       - name: bundle
-        value: quay.io/konflux-ci/tekton-catalog/task-fbc-fips-check-oci-ta:0.1@sha256:c9a5ad4d58aae1dc887e4dfeb2b4567fb2dfb64dbb7f499381246d7f4743da61
+        value: quay.io/konflux-ci/tekton-catalog/task-fbc-fips-check-oci-ta:0.1@sha256:36f55002db3f5b21150616f393a23945b2e06374912d4bc9c69941f197534937
       - name: kind
         value: task
       resolver: bundles
