@@ -78,7 +78,7 @@ metadata:
     repository: https://github.com/openshift-knative/serverless-operator
     support: Red Hat
     olm.skipRange: '>1.37.4 <1.37.5'
-    operators.openshift.io/must-gather-image: registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:ced77252aed3c87e0afdded91eb5a8a9ae18477af7e4bbe724ae0506022e1d91
+    operators.openshift.io/must-gather-image: registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:81ca035df6b8fec7bf57749c54f9a527cdac0e28f087013ace07059ffec5f778
   labels:
     operatorframework.io/arch.amd64: supported
     operatorframework.io/arch.ppc64le: supported
@@ -947,7 +947,7 @@ spec:
                       - name: "IMAGE_INTEGRATION_SOURCE_AWS_DDB_STREAMS_IMAGE"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-aws-ddb-streams-source-rhel9@sha256:08abe4b5aa785f9e950a75c659ed8b50d93a4a3db342787a2dba484f304bdf10"
                       - name: "IMAGE_INTEGRATION_SINK_LOG_IMAGE"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-log-sink-rhel9@sha256:6915eb2e6ea03742a289f5ea36ca06a167e94311fe054494fd1b56d060be150b"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-log-sink-rhel9@sha256:a726d794e6b80bd7192ba2914ddf3d9e0c2677ca37a51c1f61b346a3ac316fee"
                       - name: "IMAGE_INTEGRATION_SINK_AWS_S3_IMAGE"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-aws-s3-sink-rhel9@sha256:13ef969c7738c39b40ebef3a5d35dc3ba46eb1540438957d951bc784e0ad08b3"
                       - name: "IMAGE_INTEGRATION_SINK_AWS_SQS_IMAGE"
@@ -961,9 +961,9 @@ spec:
                       - name: "IMAGE_KN_PLUGIN_EVENT_SENDER"
                         value: "registry.redhat.io/openshift-serverless-1/kn-plugin-event-sender-rhel9@sha256:9cc0389f47ba46b87cb07df9206159b7220d14cca810f04dc8eafa167b7b14ff"
                       - name: "IMAGE_KN_CLIENT"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:6c5a07ae5e1cd737c5c9f7b2493d169fc51c7a0b4596e650e8d96f4c4175ca15"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:a1ba414b58758c599ba561051feff8f2fcf6cc6f6498ec0329ad5760cb309feb"
                       - name: "IMAGE_KN_PLUGIN_FUNC_UTIL"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-plugin-func-func-util-rhel9@sha256:dd10fb143668bcd5cba7f3b80cf7a77b7397fa4c1cd34d9b0eb207b2c52a4af0"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-plugin-func-func-util-rhel9@sha256:88f93e91644157ebfbe6837182c7e64e4f156ff8ab534617d937b7e65d510a78"
                       - name: "IMAGE_KN_PLUGIN_FUNC_TEKTON_BUILDAH"
                         value: "registry.redhat.io/rhel9/buildah@sha256:86ef4e781963f1f8b10c654cb1ff41fdbf4d58998eaad18a058b2fd2d9041c68"
                       - name: "IMAGE_KN_PLUGIN_FUNC_NODEJS_20_MINIMAL"
@@ -1017,7 +1017,7 @@ spec:
                           - ALL
                 containers:
                   - name: knative-openshift
-                    image: registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:3e4890a5a37620358632bafae01a5e4c413b13ea967a238f6f0f78a276f9c558
+                    image: registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:d683580891666a72db6513318fb681a8f41708f14209ace4bd98e0082de16a8e
                     imagePullPolicy: Always
                     readinessProbe:
                       httpGet:
@@ -1137,7 +1137,7 @@ spec:
                       - name: "IMAGE_INTEGRATION_SOURCE_AWS_DDB_STREAMS_IMAGE"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-aws-ddb-streams-source-rhel9@sha256:08abe4b5aa785f9e950a75c659ed8b50d93a4a3db342787a2dba484f304bdf10"
                       - name: "IMAGE_INTEGRATION_SINK_LOG_IMAGE"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-log-sink-rhel9@sha256:6915eb2e6ea03742a289f5ea36ca06a167e94311fe054494fd1b56d060be150b"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-log-sink-rhel9@sha256:a726d794e6b80bd7192ba2914ddf3d9e0c2677ca37a51c1f61b346a3ac316fee"
                       - name: "IMAGE_INTEGRATION_SINK_AWS_S3_IMAGE"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-aws-s3-sink-rhel9@sha256:13ef969c7738c39b40ebef3a5d35dc3ba46eb1540438957d951bc784e0ad08b3"
                       - name: "IMAGE_INTEGRATION_SINK_AWS_SQS_IMAGE"
@@ -1151,9 +1151,9 @@ spec:
                       - name: "IMAGE_KN_PLUGIN_EVENT_SENDER"
                         value: "registry.redhat.io/openshift-serverless-1/kn-plugin-event-sender-rhel9@sha256:9cc0389f47ba46b87cb07df9206159b7220d14cca810f04dc8eafa167b7b14ff"
                       - name: "IMAGE_KN_CLIENT"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:6c5a07ae5e1cd737c5c9f7b2493d169fc51c7a0b4596e650e8d96f4c4175ca15"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:a1ba414b58758c599ba561051feff8f2fcf6cc6f6498ec0329ad5760cb309feb"
                       - name: "IMAGE_KN_PLUGIN_FUNC_UTIL"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-plugin-func-func-util-rhel9@sha256:dd10fb143668bcd5cba7f3b80cf7a77b7397fa4c1cd34d9b0eb207b2c52a4af0"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-plugin-func-func-util-rhel9@sha256:88f93e91644157ebfbe6837182c7e64e4f156ff8ab534617d937b7e65d510a78"
                       - name: "IMAGE_KN_PLUGIN_FUNC_TEKTON_BUILDAH"
                         value: "registry.redhat.io/rhel9/buildah@sha256:86ef4e781963f1f8b10c654cb1ff41fdbf4d58998eaad18a058b2fd2d9041c68"
                       - name: "IMAGE_KN_PLUGIN_FUNC_NODEJS_20_MINIMAL"
@@ -1368,7 +1368,7 @@ spec:
     - name: "knative-operator"
       image: "registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:1b7347846389b083ea66b455b1d1b5a692162d0a90ed4ad5db3e03714593347b"
     - name: "knative-openshift"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:3e4890a5a37620358632bafae01a5e4c413b13ea967a238f6f0f78a276f9c558"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:d683580891666a72db6513318fb681a8f41708f14209ace4bd98e0082de16a8e"
     - name: "knative-openshift-ingress"
       image: "registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:5b8d62c3905cd13bafb258a024841f76a909346b84ef774f7d8d1c901222b7ae"
     - name: "IMAGE_queue-proxy"
@@ -1430,7 +1430,7 @@ spec:
     - name: "IMAGE_INTEGRATION_SOURCE_AWS_DDB_STREAMS_IMAGE"
       image: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-aws-ddb-streams-source-rhel9@sha256:08abe4b5aa785f9e950a75c659ed8b50d93a4a3db342787a2dba484f304bdf10"
     - name: "IMAGE_INTEGRATION_SINK_LOG_IMAGE"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-log-sink-rhel9@sha256:6915eb2e6ea03742a289f5ea36ca06a167e94311fe054494fd1b56d060be150b"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-log-sink-rhel9@sha256:a726d794e6b80bd7192ba2914ddf3d9e0c2677ca37a51c1f61b346a3ac316fee"
     - name: "IMAGE_INTEGRATION_SINK_AWS_S3_IMAGE"
       image: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-aws-s3-sink-rhel9@sha256:13ef969c7738c39b40ebef3a5d35dc3ba46eb1540438957d951bc784e0ad08b3"
     - name: "IMAGE_INTEGRATION_SINK_AWS_SQS_IMAGE"
@@ -1444,9 +1444,9 @@ spec:
     - name: "IMAGE_KN_PLUGIN_EVENT_SENDER"
       image: "registry.redhat.io/openshift-serverless-1/kn-plugin-event-sender-rhel9@sha256:9cc0389f47ba46b87cb07df9206159b7220d14cca810f04dc8eafa167b7b14ff"
     - name: "IMAGE_KN_CLIENT"
-      image: "registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:6c5a07ae5e1cd737c5c9f7b2493d169fc51c7a0b4596e650e8d96f4c4175ca15"
+      image: "registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:a1ba414b58758c599ba561051feff8f2fcf6cc6f6498ec0329ad5760cb309feb"
     - name: "IMAGE_KN_PLUGIN_FUNC_UTIL"
-      image: "registry.redhat.io/openshift-serverless-1/kn-plugin-func-func-util-rhel9@sha256:dd10fb143668bcd5cba7f3b80cf7a77b7397fa4c1cd34d9b0eb207b2c52a4af0"
+      image: "registry.redhat.io/openshift-serverless-1/kn-plugin-func-func-util-rhel9@sha256:88f93e91644157ebfbe6837182c7e64e4f156ff8ab534617d937b7e65d510a78"
     - name: "IMAGE_KN_PLUGIN_FUNC_TEKTON_BUILDAH"
       image: "registry.redhat.io/rhel9/buildah@sha256:86ef4e781963f1f8b10c654cb1ff41fdbf4d58998eaad18a058b2fd2d9041c68"
     - name: "IMAGE_KN_PLUGIN_FUNC_NODEJS_20_MINIMAL"
@@ -1476,7 +1476,7 @@ spec:
     - name: "KAFKA_IMAGE_knative-kafka-storage-version-migrator__migrate"
       image: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:7a16626ab3a58b443c16e454b14acf739f84328c58e879dda449a1c8cc46c793"
     - name: "IMAGE_MUST_GATHER"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:ced77252aed3c87e0afdded91eb5a8a9ae18477af7e4bbe724ae0506022e1d91"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:81ca035df6b8fec7bf57749c54f9a527cdac0e28f087013ace07059ffec5f778"
     - name: "IMAGE_KN_CLIENT_CLI_ARTIFACTS"
       image: "registry.redhat.io/openshift-serverless-1/kn-client-cli-artifacts-rhel9@sha256:069dba3d216d5a67a90a514aa483dd0ac133a09b7384e835c0b05d0d2a422eb0"
   replaces: serverless-operator.v1.37.4

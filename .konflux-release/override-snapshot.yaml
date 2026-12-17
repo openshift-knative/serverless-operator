@@ -1,7 +1,7 @@
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Snapshot
 metadata:
-  name: serverless-operator-137-override-snapshot-b2b6f62e
+  name: serverless-operator-137-override-snapshot-b32f2823
   labels:
     test.appstudio.openshift.io/type: override
     application: serverless-operator-137
@@ -297,37 +297,37 @@ spec:
           revision: "e05991fc57818c807237938cdb4b05e1bcbd3378"
           dockerfileUrl: "openshift/ci-operator/knative-images/kourier/Dockerfile"
     - name: "serverless-ingress-137"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-ingress@sha256:562a03ebb6f24e235c2a0533fe6f919d82d0dc07e8fe67ec2e11362c691c177f"
-      source:
-        git:
-          url: "https://github.com/openshift-knative/serverless-operator"
-          revision: "a4d63c03ca88441ff7efc3376a49f6b70d5f6b1e"
-          dockerfileUrl: "serving/ingress/Dockerfile"
-    - name: "serverless-kn-operator-137"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-kn-operator@sha256:bcb040c733631b4a60038ee0f3216d2ade3fbe23c5da9fbf19cfc0f1db093711"
-      source:
-        git:
-          url: "https://github.com/openshift-knative/serverless-operator"
-          revision: "a4d63c03ca88441ff7efc3376a49f6b70d5f6b1e"
-          dockerfileUrl: "knative-operator/Dockerfile"
-    - name: "serverless-must-gather-137"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-must-gather@sha256:e7709143013fa0684fe865b326c99ac136207ada785a7449c92de37780f85e94"
-      source:
-        git:
-          url: "https://github.com/openshift-knative/serverless-operator"
-          revision: "a4d63c03ca88441ff7efc3376a49f6b70d5f6b1e"
-          dockerfileUrl: "must-gather/Dockerfile"
-    - name: "serverless-openshift-kn-operator-137"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-openshift-kn-operator@sha256:508da5a363ab74eaaa6471b40dee5c1b4e20c61ea6b5275f8a1bccd7f3b48ee5"
-      source:
-        git:
-          url: "https://github.com/openshift-knative/serverless-operator"
-          revision: "a4d63c03ca88441ff7efc3376a49f6b70d5f6b1e"
-          dockerfileUrl: "openshift-knative-operator/Dockerfile"
-    - name: "serverless-bundle-137"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-bundle@sha256:5d574c21354bdd446d40188c3aed7681b86bec06afb993deec4b84c55fb1c81b"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-ingress@sha256:91f334b3c487c89c89040cd7cdf9b3e9eb29664d51b92d61126f62b6e9d061ec"
       source:
         git:
           url: "https://github.com/openshift-knative/serverless-operator"
           revision: "e833c6683350653112ca0b1755ae141f457cd042"
+          dockerfileUrl: "serving/ingress/Dockerfile"
+    - name: "serverless-kn-operator-137"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-kn-operator@sha256:28584f563a247a7256accfea8f56c5e60261dd1d2808b6fd4e351d9f859ea3d1"
+      source:
+        git:
+          url: "https://github.com/openshift-knative/serverless-operator"
+          revision: "e833c6683350653112ca0b1755ae141f457cd042"
+          dockerfileUrl: "knative-operator/Dockerfile"
+    - name: "serverless-must-gather-137"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-must-gather@sha256:0d46e283a92c0545928717065f7fecbca8904de88bc799f3c5985da9766d7214"
+      source:
+        git:
+          url: "https://github.com/openshift-knative/serverless-operator"
+          revision: "e833c6683350653112ca0b1755ae141f457cd042"
+          dockerfileUrl: "must-gather/Dockerfile"
+    - name: "serverless-openshift-kn-operator-137"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-openshift-kn-operator@sha256:a89939d92bc4b09d5b9a9d1ca462ebe5c2a3ff1cb146adb8f3b38037c2c4cb90"
+      source:
+        git:
+          url: "https://github.com/openshift-knative/serverless-operator"
+          revision: "e833c6683350653112ca0b1755ae141f457cd042"
+          dockerfileUrl: "openshift-knative-operator/Dockerfile"
+    - name: "serverless-bundle-137"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-bundle@sha256:393bad4cfd6887683d48731f90a0b30f8faadd6c9164e7d7a962ffef7f3491d0"
+      source:
+        git:
+          url: "https://github.com/openshift-knative/serverless-operator"
+          revision: "8fd3ae9defa7d018f1e34755d9ba96d546c100d8"
           dockerfileUrl: "olm-catalog/serverless-operator/Dockerfile"
