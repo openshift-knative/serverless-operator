@@ -78,7 +78,7 @@ metadata:
     repository: https://github.com/openshift-knative/serverless-operator
     support: Red Hat
     olm.skipRange: '>1.37.4 <1.37.5'
-    operators.openshift.io/must-gather-image: registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:81ca035df6b8fec7bf57749c54f9a527cdac0e28f087013ace07059ffec5f778
+    operators.openshift.io/must-gather-image: registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:d57a20b74443bcd5479b9b3c4619665016c355c47f4b1ac08fb369a7fc9f965b
   labels:
     operatorframework.io/arch.amd64: supported
     operatorframework.io/arch.ppc64le: supported
@@ -836,7 +836,7 @@ spec:
                 serviceAccountName: knative-operator
                 containers:
                   - name: knative-operator
-                    image: registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:3bc6bc142864fe95b5c150b6013e105b4d73db7346b5b2d559ad209380aafdca
+                    image: registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:adcc7bb68621cc9dd50f3945632e7294f62687cfa0930082b0ed7c26bf9ac55a
                     readinessProbe:
                       periodSeconds: 1
                       httpGet:
@@ -895,7 +895,7 @@ spec:
                       - name: "IMAGE_autoscaler"
                         value: "registry.redhat.io/openshift-serverless-1/kn-serving-autoscaler-rhel9@sha256:685f22f797a0b4f9aaa8c3fdae706210bc7e9b8988126824689b76a94d1b9413"
                       - name: "IMAGE_autoscaler-hpa"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-serving-autoscaler-hpa-rhel9@sha256:14cb741f0e44acb593964694a1a74f7431894fceb113b252b28a60ac374a1be0"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-serving-autoscaler-hpa-rhel9@sha256:5edd1b9c02bf502f498c893a00cb3d4640ae79d7fbf4009bda6ef5b59daa999c"
                       - name: "IMAGE_controller__controller"
                         value: "registry.redhat.io/openshift-serverless-1/kn-serving-controller-rhel9@sha256:5e32c1c04f61764619d3f7db5fc4aed0a9d07a8b0b79b4ff7684488ae3ec69c9"
                       - name: "IMAGE_webhook__webhook"
@@ -907,35 +907,35 @@ spec:
                       - name: "IMAGE_net-kourier-controller__controller"
                         value: "registry.redhat.io/openshift-serverless-1/net-kourier-kourier-rhel9@sha256:cc42c455d7cab787be222bfc5a19058a1fc8dfff169d63db2905ab104119c70f"
                       - name: "IMAGE_net-istio-controller__controller"
-                        value: "registry.redhat.io/openshift-serverless-1/net-istio-controller-rhel9@sha256:a6a5322156afe37903c307e7ba39996a6beede957f9068cb3bb42e96d17d16fa"
+                        value: "registry.redhat.io/openshift-serverless-1/net-istio-controller-rhel9@sha256:5722cf91b02402b2ad4524e39d2afbc93cbca488ea8343c5e579e9c5723cd0e6"
                       - name: "IMAGE_net-istio-webhook__webhook"
                         value: "registry.redhat.io/openshift-serverless-1/net-istio-webhook-rhel9@sha256:4febf3c23e7ee44cb732bfc17bcce399ff519ea81b477886adb2acccbed1d515"
                       - name: "IMAGE_eventing-controller__eventing-controller"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-controller-rhel9@sha256:04290d0cf4c544ec79641ff25d28758d0c75041a794f5c6231df97bc7b810316"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-controller-rhel9@sha256:86099ea053065ad0cb32597875637a1f7412194f1b12928ae0d7261c5660121a"
                       - name: "IMAGE_eventing-istio-controller__eventing-istio-controller"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-istio-controller-rhel9@sha256:bf36c7bab6e3512e34c0728e3dbf9851109a7ff70fe84b2993a9449675410c13"
                       - name: "IMAGE_eventing-webhook__eventing-webhook"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-webhook-rhel9@sha256:69cdb6ab713aa4f1241897c6196f26e0f815f047ddfff63fcf454528d0b6baf5"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-webhook-rhel9@sha256:0565de99502bb141ffcdb6331b209a56d64d4a39027fec0bd732ffcd95803776"
                       - name: "IMAGE_storage-version-migration-eventing-__migrate"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:7a16626ab3a58b443c16e454b14acf739f84328c58e879dda449a1c8cc46c793"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:902ecdfe3db82621fdcaf8569815e2099987881a59cabc38f1675b3e1c180ac1"
                       - name: "IMAGE_mt-broker-controller__mt-broker-controller"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-mtchannel-broker-rhel9@sha256:6f68c54ee4040300c472806606b7d4bcd217603a1a330f20924cb5635a036db7"
                       - name: "IMAGE_mt-broker-filter__filter"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-filter-rhel9@sha256:3cb3ff1aec0f31ccfe577bb663baaa0a1c0adfe89af68132ceb9709753999756"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-filter-rhel9@sha256:9aae0affc646b15eefbfa234efd782ec6d45dfdd7ebfa5386ff2f4bae04e8829"
                       - name: "IMAGE_mt-broker-ingress__ingress"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-ingress-rhel9@sha256:3a34f020eb9b57d75064fd986179883b58e6cd7a510ed67d3216780f1f1400a5"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-ingress-rhel9@sha256:8cc81141083289b660e347bc2cb875e303db49a7b36f008a12ccd4e928fcb31e"
                       - name: "IMAGE_imc-controller__controller"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-controller-rhel9@sha256:184594047ea80a3aa6b167ce9c8566c3e311ad56228e3cd809d51e881ac34a46"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-controller-rhel9@sha256:0d2dcdba5aa742308e4f30f5fe22a82a522b3ec727f0046385cf50c26e0c861c"
                       - name: "IMAGE_imc-dispatcher__dispatcher"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:c350830c2f0f7225a4b3c6fe163085f1c1049049c24995731dec712357278baa"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:31e21afdac89534df54837d6fa16ecd5e116c4026aa7e339152b17df488b2ed2"
                       - name: "IMAGE_pingsource-mt-adapter__dispatcher"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-mtping-rhel9@sha256:46440bb0459cfb73067c8792fa543fd157b810e4b0d92e54083edf2f86800e29"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-mtping-rhel9@sha256:6e03a9935936eccff71578e81bc6442e2570545df6fd7718731369bc58abcc69"
                       - name: "IMAGE_job-sink__job-sink"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-jobsink-rhel9@sha256:fde397e5740ebe356a7ccd162391c5fb8286f2b23f7e42033e70af59c6e99e19"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-jobsink-rhel9@sha256:9576b02f5476c8c43cd0eae357dd3210e735be68bfb3bd8cd96ee6fd1fc0bd62"
                       - name: "IMAGE_APISERVER_RA_IMAGE"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-apiserver-receive-adapter-rhel9@sha256:4b57eca4137eb1223ed6761f587b4b58ca60e7d856c8ac52b7b1bd0cdb961f09"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-apiserver-receive-adapter-rhel9@sha256:2dc9770362b766884877d96d61981946bf42131a319e19117e4e35275bc21b0f"
                       - name: "IMAGE_DISPATCHER_IMAGE"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:c350830c2f0f7225a4b3c6fe163085f1c1049049c24995731dec712357278baa"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:31e21afdac89534df54837d6fa16ecd5e116c4026aa7e339152b17df488b2ed2"
                       - name: "IMAGE_EVENT_TRANSFORM_JSONATA_IMAGE"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-transform-jsonata-rhel9@sha256:1d83c98e45ca917fcccd5119831d7abee13e02edcb67cab87efdd53d84144893"
                       - name: "IMAGE_INTEGRATION_SOURCE_TIMER_IMAGE"
@@ -1017,7 +1017,7 @@ spec:
                           - ALL
                 containers:
                   - name: knative-openshift
-                    image: registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:5d6001a42b55fa8bea89009d7fc2b98db25acf0853e82f77b3dcfd69afae4b6b
+                    image: registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:92a45b4bb81acf8744707dbb52f44d54aa2baea651558b8c549e22a3fb95764a
                     imagePullPolicy: Always
                     readinessProbe:
                       httpGet:
@@ -1085,7 +1085,7 @@ spec:
                       - name: "IMAGE_autoscaler"
                         value: "registry.redhat.io/openshift-serverless-1/kn-serving-autoscaler-rhel9@sha256:685f22f797a0b4f9aaa8c3fdae706210bc7e9b8988126824689b76a94d1b9413"
                       - name: "IMAGE_autoscaler-hpa"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-serving-autoscaler-hpa-rhel9@sha256:14cb741f0e44acb593964694a1a74f7431894fceb113b252b28a60ac374a1be0"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-serving-autoscaler-hpa-rhel9@sha256:5edd1b9c02bf502f498c893a00cb3d4640ae79d7fbf4009bda6ef5b59daa999c"
                       - name: "IMAGE_controller__controller"
                         value: "registry.redhat.io/openshift-serverless-1/kn-serving-controller-rhel9@sha256:5e32c1c04f61764619d3f7db5fc4aed0a9d07a8b0b79b4ff7684488ae3ec69c9"
                       - name: "IMAGE_webhook__webhook"
@@ -1097,35 +1097,35 @@ spec:
                       - name: "IMAGE_net-kourier-controller__controller"
                         value: "registry.redhat.io/openshift-serverless-1/net-kourier-kourier-rhel9@sha256:cc42c455d7cab787be222bfc5a19058a1fc8dfff169d63db2905ab104119c70f"
                       - name: "IMAGE_net-istio-controller__controller"
-                        value: "registry.redhat.io/openshift-serverless-1/net-istio-controller-rhel9@sha256:a6a5322156afe37903c307e7ba39996a6beede957f9068cb3bb42e96d17d16fa"
+                        value: "registry.redhat.io/openshift-serverless-1/net-istio-controller-rhel9@sha256:5722cf91b02402b2ad4524e39d2afbc93cbca488ea8343c5e579e9c5723cd0e6"
                       - name: "IMAGE_net-istio-webhook__webhook"
                         value: "registry.redhat.io/openshift-serverless-1/net-istio-webhook-rhel9@sha256:4febf3c23e7ee44cb732bfc17bcce399ff519ea81b477886adb2acccbed1d515"
                       - name: "IMAGE_eventing-controller__eventing-controller"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-controller-rhel9@sha256:04290d0cf4c544ec79641ff25d28758d0c75041a794f5c6231df97bc7b810316"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-controller-rhel9@sha256:86099ea053065ad0cb32597875637a1f7412194f1b12928ae0d7261c5660121a"
                       - name: "IMAGE_eventing-istio-controller__eventing-istio-controller"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-istio-controller-rhel9@sha256:bf36c7bab6e3512e34c0728e3dbf9851109a7ff70fe84b2993a9449675410c13"
                       - name: "IMAGE_eventing-webhook__eventing-webhook"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-webhook-rhel9@sha256:69cdb6ab713aa4f1241897c6196f26e0f815f047ddfff63fcf454528d0b6baf5"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-webhook-rhel9@sha256:0565de99502bb141ffcdb6331b209a56d64d4a39027fec0bd732ffcd95803776"
                       - name: "IMAGE_storage-version-migration-eventing-__migrate"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:7a16626ab3a58b443c16e454b14acf739f84328c58e879dda449a1c8cc46c793"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:902ecdfe3db82621fdcaf8569815e2099987881a59cabc38f1675b3e1c180ac1"
                       - name: "IMAGE_mt-broker-controller__mt-broker-controller"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-mtchannel-broker-rhel9@sha256:6f68c54ee4040300c472806606b7d4bcd217603a1a330f20924cb5635a036db7"
                       - name: "IMAGE_mt-broker-filter__filter"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-filter-rhel9@sha256:3cb3ff1aec0f31ccfe577bb663baaa0a1c0adfe89af68132ceb9709753999756"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-filter-rhel9@sha256:9aae0affc646b15eefbfa234efd782ec6d45dfdd7ebfa5386ff2f4bae04e8829"
                       - name: "IMAGE_mt-broker-ingress__ingress"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-ingress-rhel9@sha256:3a34f020eb9b57d75064fd986179883b58e6cd7a510ed67d3216780f1f1400a5"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-ingress-rhel9@sha256:8cc81141083289b660e347bc2cb875e303db49a7b36f008a12ccd4e928fcb31e"
                       - name: "IMAGE_imc-controller__controller"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-controller-rhel9@sha256:184594047ea80a3aa6b167ce9c8566c3e311ad56228e3cd809d51e881ac34a46"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-controller-rhel9@sha256:0d2dcdba5aa742308e4f30f5fe22a82a522b3ec727f0046385cf50c26e0c861c"
                       - name: "IMAGE_imc-dispatcher__dispatcher"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:c350830c2f0f7225a4b3c6fe163085f1c1049049c24995731dec712357278baa"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:31e21afdac89534df54837d6fa16ecd5e116c4026aa7e339152b17df488b2ed2"
                       - name: "IMAGE_pingsource-mt-adapter__dispatcher"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-mtping-rhel9@sha256:46440bb0459cfb73067c8792fa543fd157b810e4b0d92e54083edf2f86800e29"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-mtping-rhel9@sha256:6e03a9935936eccff71578e81bc6442e2570545df6fd7718731369bc58abcc69"
                       - name: "IMAGE_job-sink__job-sink"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-jobsink-rhel9@sha256:fde397e5740ebe356a7ccd162391c5fb8286f2b23f7e42033e70af59c6e99e19"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-jobsink-rhel9@sha256:9576b02f5476c8c43cd0eae357dd3210e735be68bfb3bd8cd96ee6fd1fc0bd62"
                       - name: "IMAGE_APISERVER_RA_IMAGE"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-apiserver-receive-adapter-rhel9@sha256:4b57eca4137eb1223ed6761f587b4b58ca60e7d856c8ac52b7b1bd0cdb961f09"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-apiserver-receive-adapter-rhel9@sha256:2dc9770362b766884877d96d61981946bf42131a319e19117e4e35275bc21b0f"
                       - name: "IMAGE_DISPATCHER_IMAGE"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:c350830c2f0f7225a4b3c6fe163085f1c1049049c24995731dec712357278baa"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:31e21afdac89534df54837d6fa16ecd5e116c4026aa7e339152b17df488b2ed2"
                       - name: "IMAGE_EVENT_TRANSFORM_JSONATA_IMAGE"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-transform-jsonata-rhel9@sha256:1d83c98e45ca917fcccd5119831d7abee13e02edcb67cab87efdd53d84144893"
                       - name: "IMAGE_INTEGRATION_SOURCE_TIMER_IMAGE"
@@ -1181,7 +1181,7 @@ spec:
                       - name: "KAFKA_IMAGE_kafka-controller-post-install__post-install"
                         value: "registry.redhat.io/openshift-serverless-1/kn-ekb-post-install-rhel9@sha256:f1060b49d6c31be4ecd14988e7dc359d7069a309814c04744a7a1b04e05a1ae6"
                       - name: "KAFKA_IMAGE_knative-kafka-storage-version-migrator__migrate"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:7a16626ab3a58b443c16e454b14acf739f84328c58e879dda449a1c8cc46c793"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:902ecdfe3db82621fdcaf8569815e2099987881a59cabc38f1675b3e1c180ac1"
                       - name: "CURRENT_VERSION"
                         value: "1.37.5"
                       - name: "KNATIVE_SERVING_VERSION"
@@ -1215,7 +1215,7 @@ spec:
                 serviceAccountName: knative-openshift-ingress
                 containers:
                   - name: knative-openshift-ingress
-                    image: registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:722d8d0f42012f50c53f671dc95c330c838caf2859cce1083a2675927a24163a
+                    image: registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:8e59d32bc2702c3d125782a47a7242270b54bc98a952df8bf2bd4d3736b22491
                     imagePullPolicy: Always
                     ports:
                       - containerPort: 9090
@@ -1366,11 +1366,11 @@ spec:
         - knativeeventings.operator.knative.dev
   relatedImages:
     - name: "knative-operator"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:3bc6bc142864fe95b5c150b6013e105b4d73db7346b5b2d559ad209380aafdca"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:adcc7bb68621cc9dd50f3945632e7294f62687cfa0930082b0ed7c26bf9ac55a"
     - name: "knative-openshift"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:5d6001a42b55fa8bea89009d7fc2b98db25acf0853e82f77b3dcfd69afae4b6b"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:92a45b4bb81acf8744707dbb52f44d54aa2baea651558b8c549e22a3fb95764a"
     - name: "knative-openshift-ingress"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:722d8d0f42012f50c53f671dc95c330c838caf2859cce1083a2675927a24163a"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:8e59d32bc2702c3d125782a47a7242270b54bc98a952df8bf2bd4d3736b22491"
     - name: "IMAGE_queue-proxy"
       image: "registry.redhat.io/openshift-serverless-1/kn-serving-queue-rhel9@sha256:f78e7ff55988da222ac40591f5620083d2689c70c68ab6af73973800db677eb8"
     - name: "IMAGE_activator"
@@ -1378,7 +1378,7 @@ spec:
     - name: "IMAGE_autoscaler"
       image: "registry.redhat.io/openshift-serverless-1/kn-serving-autoscaler-rhel9@sha256:685f22f797a0b4f9aaa8c3fdae706210bc7e9b8988126824689b76a94d1b9413"
     - name: "IMAGE_autoscaler-hpa"
-      image: "registry.redhat.io/openshift-serverless-1/kn-serving-autoscaler-hpa-rhel9@sha256:14cb741f0e44acb593964694a1a74f7431894fceb113b252b28a60ac374a1be0"
+      image: "registry.redhat.io/openshift-serverless-1/kn-serving-autoscaler-hpa-rhel9@sha256:5edd1b9c02bf502f498c893a00cb3d4640ae79d7fbf4009bda6ef5b59daa999c"
     - name: "IMAGE_controller__controller"
       image: "registry.redhat.io/openshift-serverless-1/kn-serving-controller-rhel9@sha256:5e32c1c04f61764619d3f7db5fc4aed0a9d07a8b0b79b4ff7684488ae3ec69c9"
     - name: "IMAGE_webhook__webhook"
@@ -1390,35 +1390,35 @@ spec:
     - name: "IMAGE_net-kourier-controller__controller"
       image: "registry.redhat.io/openshift-serverless-1/net-kourier-kourier-rhel9@sha256:cc42c455d7cab787be222bfc5a19058a1fc8dfff169d63db2905ab104119c70f"
     - name: "IMAGE_net-istio-controller__controller"
-      image: "registry.redhat.io/openshift-serverless-1/net-istio-controller-rhel9@sha256:a6a5322156afe37903c307e7ba39996a6beede957f9068cb3bb42e96d17d16fa"
+      image: "registry.redhat.io/openshift-serverless-1/net-istio-controller-rhel9@sha256:5722cf91b02402b2ad4524e39d2afbc93cbca488ea8343c5e579e9c5723cd0e6"
     - name: "IMAGE_net-istio-webhook__webhook"
       image: "registry.redhat.io/openshift-serverless-1/net-istio-webhook-rhel9@sha256:4febf3c23e7ee44cb732bfc17bcce399ff519ea81b477886adb2acccbed1d515"
     - name: "IMAGE_eventing-controller__eventing-controller"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-controller-rhel9@sha256:04290d0cf4c544ec79641ff25d28758d0c75041a794f5c6231df97bc7b810316"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-controller-rhel9@sha256:86099ea053065ad0cb32597875637a1f7412194f1b12928ae0d7261c5660121a"
     - name: "IMAGE_eventing-istio-controller__eventing-istio-controller"
       image: "registry.redhat.io/openshift-serverless-1/kn-eventing-istio-controller-rhel9@sha256:bf36c7bab6e3512e34c0728e3dbf9851109a7ff70fe84b2993a9449675410c13"
     - name: "IMAGE_eventing-webhook__eventing-webhook"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-webhook-rhel9@sha256:69cdb6ab713aa4f1241897c6196f26e0f815f047ddfff63fcf454528d0b6baf5"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-webhook-rhel9@sha256:0565de99502bb141ffcdb6331b209a56d64d4a39027fec0bd732ffcd95803776"
     - name: "IMAGE_storage-version-migration-eventing-__migrate"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:7a16626ab3a58b443c16e454b14acf739f84328c58e879dda449a1c8cc46c793"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:902ecdfe3db82621fdcaf8569815e2099987881a59cabc38f1675b3e1c180ac1"
     - name: "IMAGE_mt-broker-controller__mt-broker-controller"
       image: "registry.redhat.io/openshift-serverless-1/kn-eventing-mtchannel-broker-rhel9@sha256:6f68c54ee4040300c472806606b7d4bcd217603a1a330f20924cb5635a036db7"
     - name: "IMAGE_mt-broker-filter__filter"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-filter-rhel9@sha256:3cb3ff1aec0f31ccfe577bb663baaa0a1c0adfe89af68132ceb9709753999756"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-filter-rhel9@sha256:9aae0affc646b15eefbfa234efd782ec6d45dfdd7ebfa5386ff2f4bae04e8829"
     - name: "IMAGE_mt-broker-ingress__ingress"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-ingress-rhel9@sha256:3a34f020eb9b57d75064fd986179883b58e6cd7a510ed67d3216780f1f1400a5"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-ingress-rhel9@sha256:8cc81141083289b660e347bc2cb875e303db49a7b36f008a12ccd4e928fcb31e"
     - name: "IMAGE_imc-controller__controller"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-controller-rhel9@sha256:184594047ea80a3aa6b167ce9c8566c3e311ad56228e3cd809d51e881ac34a46"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-controller-rhel9@sha256:0d2dcdba5aa742308e4f30f5fe22a82a522b3ec727f0046385cf50c26e0c861c"
     - name: "IMAGE_imc-dispatcher__dispatcher"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:c350830c2f0f7225a4b3c6fe163085f1c1049049c24995731dec712357278baa"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:31e21afdac89534df54837d6fa16ecd5e116c4026aa7e339152b17df488b2ed2"
     - name: "IMAGE_pingsource-mt-adapter__dispatcher"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-mtping-rhel9@sha256:46440bb0459cfb73067c8792fa543fd157b810e4b0d92e54083edf2f86800e29"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-mtping-rhel9@sha256:6e03a9935936eccff71578e81bc6442e2570545df6fd7718731369bc58abcc69"
     - name: "IMAGE_job-sink__job-sink"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-jobsink-rhel9@sha256:fde397e5740ebe356a7ccd162391c5fb8286f2b23f7e42033e70af59c6e99e19"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-jobsink-rhel9@sha256:9576b02f5476c8c43cd0eae357dd3210e735be68bfb3bd8cd96ee6fd1fc0bd62"
     - name: "IMAGE_APISERVER_RA_IMAGE"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-apiserver-receive-adapter-rhel9@sha256:4b57eca4137eb1223ed6761f587b4b58ca60e7d856c8ac52b7b1bd0cdb961f09"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-apiserver-receive-adapter-rhel9@sha256:2dc9770362b766884877d96d61981946bf42131a319e19117e4e35275bc21b0f"
     - name: "IMAGE_DISPATCHER_IMAGE"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:c350830c2f0f7225a4b3c6fe163085f1c1049049c24995731dec712357278baa"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-channel-dispatcher-rhel9@sha256:31e21afdac89534df54837d6fa16ecd5e116c4026aa7e339152b17df488b2ed2"
     - name: "IMAGE_EVENT_TRANSFORM_JSONATA_IMAGE"
       image: "registry.redhat.io/openshift-serverless-1/kn-eventing-integrations-transform-jsonata-rhel9@sha256:1d83c98e45ca917fcccd5119831d7abee13e02edcb67cab87efdd53d84144893"
     - name: "IMAGE_INTEGRATION_SOURCE_TIMER_IMAGE"
@@ -1474,9 +1474,9 @@ spec:
     - name: "KAFKA_IMAGE_kafka-controller-post-install__post-install"
       image: "registry.redhat.io/openshift-serverless-1/kn-ekb-post-install-rhel9@sha256:f1060b49d6c31be4ecd14988e7dc359d7069a309814c04744a7a1b04e05a1ae6"
     - name: "KAFKA_IMAGE_knative-kafka-storage-version-migrator__migrate"
-      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:7a16626ab3a58b443c16e454b14acf739f84328c58e879dda449a1c8cc46c793"
+      image: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:902ecdfe3db82621fdcaf8569815e2099987881a59cabc38f1675b3e1c180ac1"
     - name: "IMAGE_MUST_GATHER"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:81ca035df6b8fec7bf57749c54f9a527cdac0e28f087013ace07059ffec5f778"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:d57a20b74443bcd5479b9b3c4619665016c355c47f4b1ac08fb369a7fc9f965b"
     - name: "IMAGE_KN_CLIENT_CLI_ARTIFACTS"
       image: "registry.redhat.io/openshift-serverless-1/kn-client-cli-artifacts-rhel9@sha256:81874692f38f1202fbfd7b19e94d2c2406684a01d66bab0c941c1f3cc04b5b86"
   replaces: serverless-operator.v1.37.4
