@@ -84,7 +84,7 @@ dependencies:
   net_istio: knative-v1.17
   net_istio_artifacts_branch: release-v1.17
   redhat-knative-istio-authz-chart: 1.37.0
-  service_mesh_proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:ae0042b86a8eb4cbf5c784f24a4ddebfff23e69e972f812aa31f30e800f68954
+  service_mesh_proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:31dcba7953ccb1a3e20309d66d8fc5f7dd4a944d623fd762bfc32203da44e652
   eventing: knative-v1.17
   # eventing core midstream branch name
   eventing_artifacts_branch: release-v1.17
