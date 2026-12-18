@@ -109,7 +109,7 @@ dependencies:
   func:
     promotion_tag: knative-v1.17
     # if additional image is added amend the list in hack/generate/catalog.sh
-    tekton_buildah: registry.redhat.io/rhel9/buildah@sha256:86ef4e781963f1f8b10c654cb1ff41fdbf4d58998eaad18a058b2fd2d9041c68
+    tekton_buildah: registry.redhat.io/rhel9/buildah@sha256:ffe74341cbe7320db9536353bec436a55d1c119c35b58c18f8e4d4de49e6d4fc
     nodejs_20_minimal: registry.access.redhat.com/ubi9/nodejs-20-minimal@sha256:87f2eb0ce06e922a7629fa94fad62ed4e6be05931852b779269e0692282a099e
     openjdk_21: registry.access.redhat.com/ubi9/openjdk-21@sha256:a82382ed4e50681fd21f55be3da408fbd0c4264c0495b59634384c6cf168bbd0
     python-39: registry.access.redhat.com/ubi9/python-39@sha256:389dd1f7e774488387e25b821e49c9b35ce2b79b185784b590d041e834240815
