@@ -1,7 +1,7 @@
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Snapshot
 metadata:
-  name: serverless-operator-137-fbc-50-override-snapshot-1ed86d33
+  name: serverless-operator-137-fbc-50-override-snapshot-0a82ef2e
   labels:
     test.appstudio.openshift.io/type: override
     application: serverless-operator-137-fbc-50
@@ -10,9 +10,9 @@ spec:
   application: serverless-operator-137-fbc-50
   components:
     - name: "serverless-index-137-fbc-50"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137-fbc-50/serverless-index-137-fbc-50@sha256:1ffe3605ae5a97b0156a65469bf0b79d9b9f4458e4112357e7513c5cf8074dd3"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137-fbc-50/serverless-index-137-fbc-50@sha256:9b19939eeeb7cbef52551ed6a8e97040fafb23adf44453e442e97a2b5cdda18a"
       source:
         git:
           url: "https://github.com/openshift-knative/serverless-operator"
-          revision: "ad1d42b3bd81e3df5642a41af7353626946a48fa"
+          revision: "0b1dc3b12b08c28195ff270c3af6db88248fe310"
           dockerfileUrl: "Dockerfile"
