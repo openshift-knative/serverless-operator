@@ -78,7 +78,7 @@ metadata:
     repository: https://github.com/openshift-knative/serverless-operator
     support: Red Hat
     olm.skipRange: '>1.37.4 <1.37.5'
-    operators.openshift.io/must-gather-image: registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:d57a20b74443bcd5479b9b3c4619665016c355c47f4b1ac08fb369a7fc9f965b
+    operators.openshift.io/must-gather-image: registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:751911ab7e80b89552386896d3ef37d5a72eaaa88bcf9719d97d2fc886102d84
   labels:
     operatorframework.io/arch.amd64: supported
     operatorframework.io/arch.ppc64le: supported
@@ -836,7 +836,7 @@ spec:
                 serviceAccountName: knative-operator
                 containers:
                   - name: knative-operator
-                    image: registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:adcc7bb68621cc9dd50f3945632e7294f62687cfa0930082b0ed7c26bf9ac55a
+                    image: registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:167229be2c08319a212b1253bf3eb2d294579e828cde6eba3f5c355d59b2f2dd
                     readinessProbe:
                       periodSeconds: 1
                       httpGet:
@@ -903,7 +903,7 @@ spec:
                       - name: "IMAGE_storage-version-migration-serving-__migrate"
                         value: "registry.redhat.io/openshift-serverless-1/kn-serving-storage-version-migration-rhel9@sha256:b766ca829827425dc5c219608d439a0bd448cf5a6b2c3d76f2989a3c20a06716"
                       - name: "IMAGE_kourier-gateway"
-                        value: "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:ae0042b86a8eb4cbf5c784f24a4ddebfff23e69e972f812aa31f30e800f68954"
+                        value: "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:31dcba7953ccb1a3e20309d66d8fc5f7dd4a944d623fd762bfc32203da44e652"
                       - name: "IMAGE_net-kourier-controller__controller"
                         value: "registry.redhat.io/openshift-serverless-1/net-kourier-kourier-rhel9@sha256:cc42c455d7cab787be222bfc5a19058a1fc8dfff169d63db2905ab104119c70f"
                       - name: "IMAGE_net-istio-controller__controller"
@@ -1017,7 +1017,7 @@ spec:
                           - ALL
                 containers:
                   - name: knative-openshift
-                    image: registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:92a45b4bb81acf8744707dbb52f44d54aa2baea651558b8c549e22a3fb95764a
+                    image: registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:cd09acd04ee4feca3b2f129a952ecc877893c1a9fa86af64808e4f6b4bb24be2
                     imagePullPolicy: Always
                     readinessProbe:
                       httpGet:
@@ -1093,7 +1093,7 @@ spec:
                       - name: "IMAGE_storage-version-migration-serving-__migrate"
                         value: "registry.redhat.io/openshift-serverless-1/kn-serving-storage-version-migration-rhel9@sha256:b766ca829827425dc5c219608d439a0bd448cf5a6b2c3d76f2989a3c20a06716"
                       - name: "IMAGE_kourier-gateway"
-                        value: "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:ae0042b86a8eb4cbf5c784f24a4ddebfff23e69e972f812aa31f30e800f68954"
+                        value: "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:31dcba7953ccb1a3e20309d66d8fc5f7dd4a944d623fd762bfc32203da44e652"
                       - name: "IMAGE_net-kourier-controller__controller"
                         value: "registry.redhat.io/openshift-serverless-1/net-kourier-kourier-rhel9@sha256:cc42c455d7cab787be222bfc5a19058a1fc8dfff169d63db2905ab104119c70f"
                       - name: "IMAGE_net-istio-controller__controller"
@@ -1165,21 +1165,21 @@ spec:
                       - name: "KAFKA_IMAGE_kafka-broker-receiver__kafka-broker-receiver"
                         value: "registry.redhat.io/openshift-serverless-1/kn-ekb-receiver-rhel9@sha256:cc35843d0a77b905824224fd60ea526f60ad90c9fc6705722577df442be72745"
                       - name: "KAFKA_IMAGE_kafka-broker-dispatcher__kafka-broker-dispatcher"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:49bc54a7a63daee27c41cb52c202e8b1776b11bdce42751a735d57d92a789765"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:0d04020c17af3af73f43a4a41ca3df1526c41b635574b79aa1a10c4e213678ff"
                       - name: "KAFKA_IMAGE_kafka-channel-receiver__kafka-channel-receiver"
                         value: "registry.redhat.io/openshift-serverless-1/kn-ekb-receiver-rhel9@sha256:cc35843d0a77b905824224fd60ea526f60ad90c9fc6705722577df442be72745"
                       - name: "KAFKA_IMAGE_kafka-channel-dispatcher__kafka-channel-dispatcher"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:49bc54a7a63daee27c41cb52c202e8b1776b11bdce42751a735d57d92a789765"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:0d04020c17af3af73f43a4a41ca3df1526c41b635574b79aa1a10c4e213678ff"
                       - name: "KAFKA_IMAGE_kafka-controller__controller"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-kafka-controller-rhel9@sha256:eb319832d7b86cce32310eef2471dcf1c23e6b3c930992735723b795b69c3441"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-kafka-controller-rhel9@sha256:f69b68ab5a44baa38b42bcfa8e9d59238366c230684f6062a263c43bd6dd713d"
                       - name: "KAFKA_IMAGE_kafka-sink-receiver__kafka-sink-receiver"
                         value: "registry.redhat.io/openshift-serverless-1/kn-ekb-receiver-rhel9@sha256:cc35843d0a77b905824224fd60ea526f60ad90c9fc6705722577df442be72745"
                       - name: "KAFKA_IMAGE_kafka-source-dispatcher__kafka-source-dispatcher"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:49bc54a7a63daee27c41cb52c202e8b1776b11bdce42751a735d57d92a789765"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:0d04020c17af3af73f43a4a41ca3df1526c41b635574b79aa1a10c4e213678ff"
                       - name: "KAFKA_IMAGE_kafka-webhook-eventing__kafka-webhook-eventing"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-webhook-kafka-rhel9@sha256:2e4cfee63082640e8f3319c8dd535afc5303402898857a017d83104559974629"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-webhook-kafka-rhel9@sha256:404df7f2a07bdab7fe81f8907821c1214b4090af87880f2159346c0a66e388d3"
                       - name: "KAFKA_IMAGE_kafka-controller-post-install__post-install"
-                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-post-install-rhel9@sha256:f1060b49d6c31be4ecd14988e7dc359d7069a309814c04744a7a1b04e05a1ae6"
+                        value: "registry.redhat.io/openshift-serverless-1/kn-ekb-post-install-rhel9@sha256:eadb5348749ca2d255673130bdbb7590322bb835495fc4a262d9011d87ecdac9"
                       - name: "KAFKA_IMAGE_knative-kafka-storage-version-migrator__migrate"
                         value: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:902ecdfe3db82621fdcaf8569815e2099987881a59cabc38f1675b3e1c180ac1"
                       - name: "CURRENT_VERSION"
@@ -1215,7 +1215,7 @@ spec:
                 serviceAccountName: knative-openshift-ingress
                 containers:
                   - name: knative-openshift-ingress
-                    image: registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:8e59d32bc2702c3d125782a47a7242270b54bc98a952df8bf2bd4d3736b22491
+                    image: registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:92e5b6f4ee05c8699c7f514ee4816698063174336881c0fa3c68f6fb3a5289d7
                     imagePullPolicy: Always
                     ports:
                       - containerPort: 9090
@@ -1366,11 +1366,11 @@ spec:
         - knativeeventings.operator.knative.dev
   relatedImages:
     - name: "knative-operator"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:adcc7bb68621cc9dd50f3945632e7294f62687cfa0930082b0ed7c26bf9ac55a"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:167229be2c08319a212b1253bf3eb2d294579e828cde6eba3f5c355d59b2f2dd"
     - name: "knative-openshift"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:92a45b4bb81acf8744707dbb52f44d54aa2baea651558b8c549e22a3fb95764a"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:cd09acd04ee4feca3b2f129a952ecc877893c1a9fa86af64808e4f6b4bb24be2"
     - name: "knative-openshift-ingress"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:8e59d32bc2702c3d125782a47a7242270b54bc98a952df8bf2bd4d3736b22491"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:92e5b6f4ee05c8699c7f514ee4816698063174336881c0fa3c68f6fb3a5289d7"
     - name: "IMAGE_queue-proxy"
       image: "registry.redhat.io/openshift-serverless-1/kn-serving-queue-rhel9@sha256:f78e7ff55988da222ac40591f5620083d2689c70c68ab6af73973800db677eb8"
     - name: "IMAGE_activator"
@@ -1386,7 +1386,7 @@ spec:
     - name: "IMAGE_storage-version-migration-serving-__migrate"
       image: "registry.redhat.io/openshift-serverless-1/kn-serving-storage-version-migration-rhel9@sha256:b766ca829827425dc5c219608d439a0bd448cf5a6b2c3d76f2989a3c20a06716"
     - name: "IMAGE_kourier-gateway"
-      image: "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:ae0042b86a8eb4cbf5c784f24a4ddebfff23e69e972f812aa31f30e800f68954"
+      image: "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:31dcba7953ccb1a3e20309d66d8fc5f7dd4a944d623fd762bfc32203da44e652"
     - name: "IMAGE_net-kourier-controller__controller"
       image: "registry.redhat.io/openshift-serverless-1/net-kourier-kourier-rhel9@sha256:cc42c455d7cab787be222bfc5a19058a1fc8dfff169d63db2905ab104119c70f"
     - name: "IMAGE_net-istio-controller__controller"
@@ -1458,25 +1458,25 @@ spec:
     - name: "KAFKA_IMAGE_kafka-broker-receiver__kafka-broker-receiver"
       image: "registry.redhat.io/openshift-serverless-1/kn-ekb-receiver-rhel9@sha256:cc35843d0a77b905824224fd60ea526f60ad90c9fc6705722577df442be72745"
     - name: "KAFKA_IMAGE_kafka-broker-dispatcher__kafka-broker-dispatcher"
-      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:49bc54a7a63daee27c41cb52c202e8b1776b11bdce42751a735d57d92a789765"
+      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:0d04020c17af3af73f43a4a41ca3df1526c41b635574b79aa1a10c4e213678ff"
     - name: "KAFKA_IMAGE_kafka-channel-receiver__kafka-channel-receiver"
       image: "registry.redhat.io/openshift-serverless-1/kn-ekb-receiver-rhel9@sha256:cc35843d0a77b905824224fd60ea526f60ad90c9fc6705722577df442be72745"
     - name: "KAFKA_IMAGE_kafka-channel-dispatcher__kafka-channel-dispatcher"
-      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:49bc54a7a63daee27c41cb52c202e8b1776b11bdce42751a735d57d92a789765"
+      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:0d04020c17af3af73f43a4a41ca3df1526c41b635574b79aa1a10c4e213678ff"
     - name: "KAFKA_IMAGE_kafka-controller__controller"
-      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-kafka-controller-rhel9@sha256:eb319832d7b86cce32310eef2471dcf1c23e6b3c930992735723b795b69c3441"
+      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-kafka-controller-rhel9@sha256:f69b68ab5a44baa38b42bcfa8e9d59238366c230684f6062a263c43bd6dd713d"
     - name: "KAFKA_IMAGE_kafka-sink-receiver__kafka-sink-receiver"
       image: "registry.redhat.io/openshift-serverless-1/kn-ekb-receiver-rhel9@sha256:cc35843d0a77b905824224fd60ea526f60ad90c9fc6705722577df442be72745"
     - name: "KAFKA_IMAGE_kafka-source-dispatcher__kafka-source-dispatcher"
-      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:49bc54a7a63daee27c41cb52c202e8b1776b11bdce42751a735d57d92a789765"
+      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-dispatcher-rhel9@sha256:0d04020c17af3af73f43a4a41ca3df1526c41b635574b79aa1a10c4e213678ff"
     - name: "KAFKA_IMAGE_kafka-webhook-eventing__kafka-webhook-eventing"
-      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-webhook-kafka-rhel9@sha256:2e4cfee63082640e8f3319c8dd535afc5303402898857a017d83104559974629"
+      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-webhook-kafka-rhel9@sha256:404df7f2a07bdab7fe81f8907821c1214b4090af87880f2159346c0a66e388d3"
     - name: "KAFKA_IMAGE_kafka-controller-post-install__post-install"
-      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-post-install-rhel9@sha256:f1060b49d6c31be4ecd14988e7dc359d7069a309814c04744a7a1b04e05a1ae6"
+      image: "registry.redhat.io/openshift-serverless-1/kn-ekb-post-install-rhel9@sha256:eadb5348749ca2d255673130bdbb7590322bb835495fc4a262d9011d87ecdac9"
     - name: "KAFKA_IMAGE_knative-kafka-storage-version-migrator__migrate"
       image: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:902ecdfe3db82621fdcaf8569815e2099987881a59cabc38f1675b3e1c180ac1"
     - name: "IMAGE_MUST_GATHER"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:d57a20b74443bcd5479b9b3c4619665016c355c47f4b1ac08fb369a7fc9f965b"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:751911ab7e80b89552386896d3ef37d5a72eaaa88bcf9719d97d2fc886102d84"
     - name: "IMAGE_KN_CLIENT_CLI_ARTIFACTS"
       image: "registry.redhat.io/openshift-serverless-1/kn-client-cli-artifacts-rhel9@sha256:81874692f38f1202fbfd7b19e94d2c2406684a01d66bab0c941c1f3cc04b5b86"
   replaces: serverless-operator.v1.37.4
