@@ -630,5 +630,5 @@ entries:
   - image: registry.redhat.io/openshift-serverless-1/serverless-operator-bundle@sha256:b1fa9c7bc129df631b79bb43e5929690671986d07947f1a9063dde66e93e7dc7
     schema: olm.bundle
   - schema: "olm.bundle"
-    image: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-bundle@sha256:19c30351ce588907fc86f398f3dc1a22206e5bca97b1050d9d9a7e3ff7f7d269"
+    image: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-bundle@sha256:23a1aedfdb27326aa112c83c59806adb47e82365fdada84c765e811b2fcfbb88"
 schema: olm.template.basic
