@@ -1,7 +1,7 @@
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Snapshot
 metadata:
-  name: serverless-operator-137-override-snapshot-2adb1464
+  name: serverless-operator-137-override-snapshot-fde1a9ef
   labels:
     test.appstudio.openshift.io/type: override
     application: serverless-operator-137
@@ -17,158 +17,158 @@ spec:
           revision: "1953493e99c875b4c136b5e2f9110dd7b421014a"
           dockerfileUrl: "openshift/ci-operator/knative-images/eventmesh/Dockerfile"
     - name: "kn-client-cli-artifacts-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-client-cli-artifacts@sha256:81874692f38f1202fbfd7b19e94d2c2406684a01d66bab0c941c1f3cc04b5b86"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-client-cli-artifacts@sha256:172a02be134d95df0318dd9585e59695749f0d1ba862121a8f96b450400874fb"
       source:
         git:
           url: "https://github.com/openshift-knative/client"
-          revision: "17c5a005515db3f4ce01c153dbdf885e0d5f5f3b"
+          revision: "8c1e2a4e05e2e1dbec4d393d93c3a6441d462ad9"
           dockerfileUrl: "openshift/ci-operator/knative-images/cli-artifacts/Dockerfile"
     - name: "kn-client-kn-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-client-kn@sha256:d39f9ba80d72dca5e6513fe9802e1b851e7145dd97a3a715711f4876d9122108"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-client-kn@sha256:685c4d5a1c20692b76e524257adbd6713a6de38ab60148d4cdb67e913d1b3a74"
       source:
         git:
           url: "https://github.com/openshift-knative/client"
-          revision: "17c5a005515db3f4ce01c153dbdf885e0d5f5f3b"
+          revision: "8c1e2a4e05e2e1dbec4d393d93c3a6441d462ad9"
           dockerfileUrl: "openshift/ci-operator/knative-images/kn/Dockerfile"
     - name: "kn-ekb-dispatcher-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-ekb-dispatcher@sha256:49bc54a7a63daee27c41cb52c202e8b1776b11bdce42751a735d57d92a789765"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-ekb-dispatcher@sha256:0d04020c17af3af73f43a4a41ca3df1526c41b635574b79aa1a10c4e213678ff"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-kafka-broker"
-          revision: "87cc57488ed154b19b321b7fbc1d59eb6931bb6c"
+          revision: "e5638a971eb059e77e948b0a641fa3cbe64c8a99"
           dockerfileUrl: "openshift/ci-operator/static-images/dispatcher/hermetic/Dockerfile"
     - name: "kn-ekb-kafka-controller-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-ekb-kafka-controller@sha256:eb319832d7b86cce32310eef2471dcf1c23e6b3c930992735723b795b69c3441"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-ekb-kafka-controller@sha256:f69b68ab5a44baa38b42bcfa8e9d59238366c230684f6062a263c43bd6dd713d"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-kafka-broker"
-          revision: "87cc57488ed154b19b321b7fbc1d59eb6931bb6c"
+          revision: "e5638a971eb059e77e948b0a641fa3cbe64c8a99"
           dockerfileUrl: "openshift/ci-operator/knative-images/kafka-controller/Dockerfile"
     - name: "kn-ekb-post-install-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-ekb-post-install@sha256:f1060b49d6c31be4ecd14988e7dc359d7069a309814c04744a7a1b04e05a1ae6"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-ekb-post-install@sha256:eadb5348749ca2d255673130bdbb7590322bb835495fc4a262d9011d87ecdac9"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-kafka-broker"
-          revision: "87cc57488ed154b19b321b7fbc1d59eb6931bb6c"
+          revision: "e5638a971eb059e77e948b0a641fa3cbe64c8a99"
           dockerfileUrl: "openshift/ci-operator/knative-images/post-install/Dockerfile"
     - name: "kn-ekb-receiver-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-ekb-receiver@sha256:cc35843d0a77b905824224fd60ea526f60ad90c9fc6705722577df442be72745"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-ekb-receiver@sha256:5c33e65c9f613b5b7910a4d803b8d918b37d99b533d08b53e4bf70d36dcc8b23"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-kafka-broker"
-          revision: "87cc57488ed154b19b321b7fbc1d59eb6931bb6c"
+          revision: "e5638a971eb059e77e948b0a641fa3cbe64c8a99"
           dockerfileUrl: "openshift/ci-operator/static-images/receiver/hermetic/Dockerfile"
     - name: "kn-ekb-webhook-kafka-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-ekb-webhook-kafka@sha256:2e4cfee63082640e8f3319c8dd535afc5303402898857a017d83104559974629"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-ekb-webhook-kafka@sha256:404df7f2a07bdab7fe81f8907821c1214b4090af87880f2159346c0a66e388d3"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-kafka-broker"
-          revision: "87cc57488ed154b19b321b7fbc1d59eb6931bb6c"
+          revision: "e5638a971eb059e77e948b0a641fa3cbe64c8a99"
           dockerfileUrl: "openshift/ci-operator/knative-images/webhook-kafka/Dockerfile"
     - name: "kn-eventing-apiserver-receive-adapter-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-apiserver-receive-adapter@sha256:2dc9770362b766884877d96d61981946bf42131a319e19117e4e35275bc21b0f"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-apiserver-receive-adapter@sha256:c772fcffd50a1fc5aef1c2c72d9965ceb01cd66dd47c49f1045a9e3e0be71dbe"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/apiserver_receive_adapter/Dockerfile"
     - name: "kn-eventing-channel-controller-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-channel-controller@sha256:0d2dcdba5aa742308e4f30f5fe22a82a522b3ec727f0046385cf50c26e0c861c"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-channel-controller@sha256:ebe9cea16acc5fb1f70f8b9d3b86467cc0f5c4bed97151ea0fb543ca80e62589"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/channel_controller/Dockerfile"
     - name: "kn-eventing-channel-dispatcher-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-channel-dispatcher@sha256:31e21afdac89534df54837d6fa16ecd5e116c4026aa7e339152b17df488b2ed2"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-channel-dispatcher@sha256:105c3d9ede2801015667f11a83e733a1619af7e411a60da4209d7e9151ac8def"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/channel_dispatcher/Dockerfile"
     - name: "kn-eventing-controller-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-controller@sha256:86099ea053065ad0cb32597875637a1f7412194f1b12928ae0d7261c5660121a"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-controller@sha256:8a0535f7eeff1dd9a77518e1ea626cd0fe5c731e69bacaf9e3845a4053109c9d"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/controller/Dockerfile"
     - name: "kn-eventing-filter-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-filter@sha256:9aae0affc646b15eefbfa234efd782ec6d45dfdd7ebfa5386ff2f4bae04e8829"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-filter@sha256:1f042e44fa6a9931b61beaeea5d5449421981b1eae963a54ae06e59caeabfbab"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/filter/Dockerfile"
     - name: "kn-eventing-ingress-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-ingress@sha256:8cc81141083289b660e347bc2cb875e303db49a7b36f008a12ccd4e928fcb31e"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-ingress@sha256:0bde42d36d92900ad2d7eb3f53e5bacc7c5b7064b22fe038d1b5acdc2a67cf18"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/ingress/Dockerfile"
     - name: "kn-eventing-integrations-aws-ddb-streams-source-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-ddb-streams-source@sha256:08abe4b5aa785f9e950a75c659ed8b50d93a4a3db342787a2dba484f304bdf10"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-ddb-streams-source@sha256:5766e178e82a89d29c1234592bdacd02d361687a98dff69bf4f33cef7f022864"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-integrations"
-          revision: "9f1569fc5040b3c31faab6fba77ffcf9ebe47aab"
+          revision: "a4478fd6a11e0be4f7dcb9c651016d4e5d353180"
           dockerfileUrl: "openshift/ci-operator/static-images/aws-ddb-streams-source/hermetic/Dockerfile"
     - name: "kn-eventing-integrations-aws-s3-sink-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-s3-sink@sha256:13ef969c7738c39b40ebef3a5d35dc3ba46eb1540438957d951bc784e0ad08b3"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-s3-sink@sha256:af3d1d289d42762c650a7cf1e50ee1f6f292855a90e95550d0f28f88730d32f2"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-integrations"
-          revision: "9f1569fc5040b3c31faab6fba77ffcf9ebe47aab"
+          revision: "a4478fd6a11e0be4f7dcb9c651016d4e5d353180"
           dockerfileUrl: "openshift/ci-operator/static-images/aws-s3-sink/hermetic/Dockerfile"
     - name: "kn-eventing-integrations-aws-s3-source-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-s3-source@sha256:da91ac5fb5e03189097a72e6023e9ce2539ea94023498d092970d3f62cb1fbca"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-s3-source@sha256:b4e2fd869119bc1aa2e71323d3830b3f65f360576ef54b4b1bdab10330ea9a63"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-integrations"
-          revision: "9f1569fc5040b3c31faab6fba77ffcf9ebe47aab"
+          revision: "a4478fd6a11e0be4f7dcb9c651016d4e5d353180"
           dockerfileUrl: "openshift/ci-operator/static-images/aws-s3-source/hermetic/Dockerfile"
     - name: "kn-eventing-integrations-aws-sns-sink-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-sns-sink@sha256:c3562afc7448a0e303c1e31286a2468a08bc65a294632871394d13cc3a1ff895"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-sns-sink@sha256:718642495224371347ad707169e28634077cccca567072a349deb7b5f750f55f"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-integrations"
-          revision: "9f1569fc5040b3c31faab6fba77ffcf9ebe47aab"
+          revision: "a4478fd6a11e0be4f7dcb9c651016d4e5d353180"
           dockerfileUrl: "openshift/ci-operator/static-images/aws-sns-sink/hermetic/Dockerfile"
     - name: "kn-eventing-integrations-aws-sqs-sink-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-sqs-sink@sha256:9f831ffebb0d80d050ca3222e077db089e00bd0a3641ae19dff2572c8e1d7d3b"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-sqs-sink@sha256:a7814d46b6375d7a10cb235cad05d0c5d349f213d3bcd2b9633a0e171db4bdd6"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-integrations"
-          revision: "9f1569fc5040b3c31faab6fba77ffcf9ebe47aab"
+          revision: "a4478fd6a11e0be4f7dcb9c651016d4e5d353180"
           dockerfileUrl: "openshift/ci-operator/static-images/aws-sqs-sink/hermetic/Dockerfile"
     - name: "kn-eventing-integrations-aws-sqs-source-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-sqs-source@sha256:a9928c0dcaef517286cda531e2e9f4812b8acd628580cdffbdb0cd4579aae93c"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-aws-sqs-source@sha256:471ce28fff1bc0208241f05c2b80077a94e31c675788f01f4dff0bfc304df965"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-integrations"
-          revision: "9f1569fc5040b3c31faab6fba77ffcf9ebe47aab"
+          revision: "a4478fd6a11e0be4f7dcb9c651016d4e5d353180"
           dockerfileUrl: "openshift/ci-operator/static-images/aws-sqs-source/hermetic/Dockerfile"
     - name: "kn-eventing-integrations-log-sink-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-log-sink@sha256:a726d794e6b80bd7192ba2914ddf3d9e0c2677ca37a51c1f61b346a3ac316fee"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-log-sink@sha256:483ef31b9ee0ca6bf148227e5e02c8dcb5c61e0a9a174a99570f8376aa22b9ce"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-integrations"
-          revision: "9f1569fc5040b3c31faab6fba77ffcf9ebe47aab"
+          revision: "a4478fd6a11e0be4f7dcb9c651016d4e5d353180"
           dockerfileUrl: "openshift/ci-operator/static-images/log-sink/hermetic/Dockerfile"
     - name: "kn-eventing-integrations-timer-source-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-timer-source@sha256:84f2d1be994c9f5776d91132c67d651834acebe43df2767a5a56312b5aa75ffb"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-timer-source@sha256:e4d88dc0a58d27ddf260c1d95a1780767f6b0f8a0b09bcc27dd4a1e03c24ba6e"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-integrations"
-          revision: "9f1569fc5040b3c31faab6fba77ffcf9ebe47aab"
+          revision: "a4478fd6a11e0be4f7dcb9c651016d4e5d353180"
           dockerfileUrl: "openshift/ci-operator/static-images/timer-source/hermetic/Dockerfile"
     - name: "kn-eventing-integrations-transform-jsonata-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-transform-jsonata@sha256:1d83c98e45ca917fcccd5119831d7abee13e02edcb67cab87efdd53d84144893"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-integrations-transform-jsonata@sha256:440efce87b94b582eb5dbdebf4eddf844e02ba80a93aa8df4244aa7a3fea4c98"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing-integrations"
-          revision: "9f1569fc5040b3c31faab6fba77ffcf9ebe47aab"
+          revision: "a4478fd6a11e0be4f7dcb9c651016d4e5d353180"
           dockerfileUrl: "openshift/ci-operator/static-images/transform-jsonata/Dockerfile"
     - name: "kn-eventing-istio-controller-117"
       containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-istio-controller@sha256:bf36c7bab6e3512e34c0728e3dbf9851109a7ff70fe84b2993a9449675410c13"
@@ -178,39 +178,39 @@ spec:
           revision: "03d77a678e4cb25d8b66df33ea999a11d86923e3"
           dockerfileUrl: "openshift/ci-operator/knative-images/controller/Dockerfile"
     - name: "kn-eventing-jobsink-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-jobsink@sha256:9576b02f5476c8c43cd0eae357dd3210e735be68bfb3bd8cd96ee6fd1fc0bd62"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-jobsink@sha256:24ee3f113a7c117008b5ba239b61f436cf2da2eb51d0c5e36a0df130371c1c1f"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/jobsink/Dockerfile"
     - name: "kn-eventing-migrate-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-migrate@sha256:902ecdfe3db82621fdcaf8569815e2099987881a59cabc38f1675b3e1c180ac1"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-migrate@sha256:59526e9261aecb93083b8fa3fed6ce0212eb36a4a8f9dbf2cca3da8ec68d18b3"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/migrate/Dockerfile"
     - name: "kn-eventing-mtchannel-broker-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-mtchannel-broker@sha256:6f68c54ee4040300c472806606b7d4bcd217603a1a330f20924cb5635a036db7"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-mtchannel-broker@sha256:2c2b7f5fa27d69d2a236cf60136a9309a0f16fb0d781b6773d610d3372b3e618"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/mtchannel_broker/Dockerfile"
     - name: "kn-eventing-mtping-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-mtping@sha256:6e03a9935936eccff71578e81bc6442e2570545df6fd7718731369bc58abcc69"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-mtping@sha256:1408f98728506c53c80fdbca229f304c630a79e27eacc7e1f1859e7ec9c44057"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/mtping/Dockerfile"
     - name: "kn-eventing-webhook-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-webhook@sha256:0565de99502bb141ffcdb6331b209a56d64d4a39027fec0bd732ffcd95803776"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-eventing-webhook@sha256:e891ddc4618d9a3661ec599d007fec7ab7b7f4f889829d4cdbe411e65e5d03b9"
       source:
         git:
           url: "https://github.com/openshift-knative/eventing"
-          revision: "a0d79e69ac43b86a8a8e86bcf1ef802d6a8a3a5a"
+          revision: "434feb3b8f101c240c70de97b8b26bfe541978c0"
           dockerfileUrl: "openshift/ci-operator/knative-images/webhook/Dockerfile"
     - name: "kn-plugin-event-sender-117"
       containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-plugin-event-sender@sha256:9cc0389f47ba46b87cb07df9206159b7220d14cca810f04dc8eafa167b7b14ff"
@@ -227,107 +227,107 @@ spec:
           revision: "1b40fde97a6483c110bfecb994c94dba2c72bcbd"
           dockerfileUrl: "openshift/ci-operator/knative-images/func-util/Dockerfile"
     - name: "kn-serving-activator-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-activator@sha256:1d3db54ce01f77270378b90b3b597bae35f66ed6bc99610f7ca1316859de461c"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-activator@sha256:580f0549178dfcc38753467b2135dd0f34e72fc448229b8f1ab0c66ab1cfb45b"
       source:
         git:
           url: "https://github.com/openshift-knative/serving"
-          revision: "946b6ee325ae5a09d9e2e6a435a6879156abef22"
+          revision: "050d12851c89df0a50d4fe24c51c24337903fc82"
           dockerfileUrl: "openshift/ci-operator/knative-images/activator/Dockerfile"
     - name: "kn-serving-autoscaler-hpa-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-autoscaler-hpa@sha256:5edd1b9c02bf502f498c893a00cb3d4640ae79d7fbf4009bda6ef5b59daa999c"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-autoscaler-hpa@sha256:fc6eeb9eda306e8f90a943fec6263a7f7ceeb48cdc6d37eac164da83fbd8dbcd"
       source:
         git:
           url: "https://github.com/openshift-knative/serving"
-          revision: "946b6ee325ae5a09d9e2e6a435a6879156abef22"
+          revision: "050d12851c89df0a50d4fe24c51c24337903fc82"
           dockerfileUrl: "openshift/ci-operator/knative-images/autoscaler-hpa/Dockerfile"
     - name: "kn-serving-autoscaler-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-autoscaler@sha256:685f22f797a0b4f9aaa8c3fdae706210bc7e9b8988126824689b76a94d1b9413"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-autoscaler@sha256:56800f5c3328143f0a39c772f1e53bb7618b561bdba4b654d389576b6d095303"
       source:
         git:
           url: "https://github.com/openshift-knative/serving"
-          revision: "946b6ee325ae5a09d9e2e6a435a6879156abef22"
+          revision: "050d12851c89df0a50d4fe24c51c24337903fc82"
           dockerfileUrl: "openshift/ci-operator/knative-images/autoscaler/Dockerfile"
     - name: "kn-serving-controller-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-controller@sha256:5e32c1c04f61764619d3f7db5fc4aed0a9d07a8b0b79b4ff7684488ae3ec69c9"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-controller@sha256:babcca83a9c8a158db5854e385b716f43dc9a642dd612d25cf532077ecbd427d"
       source:
         git:
           url: "https://github.com/openshift-knative/serving"
-          revision: "946b6ee325ae5a09d9e2e6a435a6879156abef22"
+          revision: "050d12851c89df0a50d4fe24c51c24337903fc82"
           dockerfileUrl: "openshift/ci-operator/knative-images/controller/Dockerfile"
     - name: "kn-serving-queue-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-queue@sha256:f78e7ff55988da222ac40591f5620083d2689c70c68ab6af73973800db677eb8"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-queue@sha256:abc7ab0dc763f72af8a9f2a106009889eaaef0625d9e9d401fcedf9793fbc542"
       source:
         git:
           url: "https://github.com/openshift-knative/serving"
-          revision: "946b6ee325ae5a09d9e2e6a435a6879156abef22"
+          revision: "050d12851c89df0a50d4fe24c51c24337903fc82"
           dockerfileUrl: "openshift/ci-operator/knative-images/queue/Dockerfile"
     - name: "kn-serving-storage-version-migration-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-storage-version-migration@sha256:b766ca829827425dc5c219608d439a0bd448cf5a6b2c3d76f2989a3c20a06716"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-storage-version-migration@sha256:0e4f17a82a332b350cfda92461677202920d4538851b1a58c376b29e9abd8979"
       source:
         git:
           url: "https://github.com/openshift-knative/serving"
-          revision: "946b6ee325ae5a09d9e2e6a435a6879156abef22"
+          revision: "050d12851c89df0a50d4fe24c51c24337903fc82"
           dockerfileUrl: "openshift/ci-operator/knative-images/migrate/Dockerfile"
     - name: "kn-serving-webhook-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-webhook@sha256:608a51cc6f1db1d8811cb9e66901b6dfc99f96d17f3cd40bfbd249c3e6c41463"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/kn-serving-webhook@sha256:6ac17c33f778755b279348c2bcdf163d4a1bf3b6df79ffd1fbe70ecbbd53e8d6"
       source:
         git:
           url: "https://github.com/openshift-knative/serving"
-          revision: "946b6ee325ae5a09d9e2e6a435a6879156abef22"
+          revision: "050d12851c89df0a50d4fe24c51c24337903fc82"
           dockerfileUrl: "openshift/ci-operator/knative-images/webhook/Dockerfile"
     - name: "net-istio-controller-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/net-istio-controller@sha256:5722cf91b02402b2ad4524e39d2afbc93cbca488ea8343c5e579e9c5723cd0e6"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/net-istio-controller@sha256:0a3a6e62e884d39dc9501e362c5af46d635a13401e5b27409aad0051c9ba2a5d"
       source:
         git:
           url: "https://github.com/openshift-knative/net-istio"
-          revision: "62c5019beaf25f69736d7130b7a771a1c0d226bd"
+          revision: "2c5c8464500506a4c3e4e9baa250a5830a77cf3c"
           dockerfileUrl: "openshift/ci-operator/knative-images/controller/Dockerfile"
     - name: "net-istio-webhook-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/net-istio-webhook@sha256:4febf3c23e7ee44cb732bfc17bcce399ff519ea81b477886adb2acccbed1d515"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/net-istio-webhook@sha256:dbf9c4045972c06cf55ce7e9c53f9c122155eb20ba8f21c43dbfc4318043e98a"
       source:
         git:
           url: "https://github.com/openshift-knative/net-istio"
-          revision: "62c5019beaf25f69736d7130b7a771a1c0d226bd"
+          revision: "2c5c8464500506a4c3e4e9baa250a5830a77cf3c"
           dockerfileUrl: "openshift/ci-operator/knative-images/webhook/Dockerfile"
     - name: "net-kourier-kourier-117"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/net-kourier-kourier@sha256:cc42c455d7cab787be222bfc5a19058a1fc8dfff169d63db2905ab104119c70f"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/net-kourier-kourier@sha256:4628805547a4276a2c861b9d15d1efd6f44c8924f02f9adb2318fb6c12e8a0a8"
       source:
         git:
           url: "https://github.com/openshift-knative/net-kourier"
-          revision: "18173f121c856299bd3683ea263c2c010e921f59"
+          revision: "3e59c838283601fd2a4b5ce8367f3ed26b44097f"
           dockerfileUrl: "openshift/ci-operator/knative-images/kourier/Dockerfile"
     - name: "serverless-ingress-137"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-ingress@sha256:8e59d32bc2702c3d125782a47a7242270b54bc98a952df8bf2bd4d3736b22491"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-ingress@sha256:0ef10a4af9a40c8f8c868df933f123e5ec40db0ebab71d82da2361814ef459e7"
       source:
         git:
           url: "https://github.com/openshift-knative/serverless-operator"
-          revision: "15f54483c2572708e413da23b2c9d4f255aac2bc"
+          revision: "6ea0ed8562dd419ee2dee6003cd0f4f8c3b1e216"
           dockerfileUrl: "serving/ingress/Dockerfile"
     - name: "serverless-kn-operator-137"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-kn-operator@sha256:92a45b4bb81acf8744707dbb52f44d54aa2baea651558b8c549e22a3fb95764a"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-kn-operator@sha256:c82005b4a180d5881863c0ac04a751caf5b6cbc16048c3d79d13d9708de4f2c5"
       source:
         git:
           url: "https://github.com/openshift-knative/serverless-operator"
-          revision: "15f54483c2572708e413da23b2c9d4f255aac2bc"
+          revision: "6ea0ed8562dd419ee2dee6003cd0f4f8c3b1e216"
           dockerfileUrl: "knative-operator/Dockerfile"
     - name: "serverless-must-gather-137"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-must-gather@sha256:d57a20b74443bcd5479b9b3c4619665016c355c47f4b1ac08fb369a7fc9f965b"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-must-gather@sha256:93dafef6f5250b3efbbfd4f396553db13e49ff000693d2606038b13757cf909c"
       source:
         git:
           url: "https://github.com/openshift-knative/serverless-operator"
-          revision: "15f54483c2572708e413da23b2c9d4f255aac2bc"
+          revision: "6ea0ed8562dd419ee2dee6003cd0f4f8c3b1e216"
           dockerfileUrl: "must-gather/Dockerfile"
     - name: "serverless-openshift-kn-operator-137"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-openshift-kn-operator@sha256:adcc7bb68621cc9dd50f3945632e7294f62687cfa0930082b0ed7c26bf9ac55a"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-openshift-kn-operator@sha256:4c1f6435ff2c7f25dc3d9781899c03fca39305b14f10676c7a6ebee22f3644b8"
       source:
         git:
           url: "https://github.com/openshift-knative/serverless-operator"
-          revision: "15f54483c2572708e413da23b2c9d4f255aac2bc"
+          revision: "6ea0ed8562dd419ee2dee6003cd0f4f8c3b1e216"
           dockerfileUrl: "openshift-knative-operator/Dockerfile"
     - name: "serverless-bundle-137"
-      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-bundle@sha256:de257f083c657c4f02254763b539fda0ac476cfcdecae147a52b82e5ca162f35"
+      containerImage: "quay.io/redhat-user-workloads/ocp-serverless-tenant/serverless-operator-137/serverless-bundle@sha256:3fe683b357024e4f01286d14111f37e8f72b1031fb0717be41c5e93f36a35c02"
       source:
         git:
           url: "https://github.com/openshift-knative/serverless-operator"
-          revision: "19a9fa4c0205450e2a49da404ae489ea57bc0a4d"
+          revision: "3db980f107c902b70faf3b575c7c37893dbd8c36"
           dockerfileUrl: "olm-catalog/serverless-operator/Dockerfile"
