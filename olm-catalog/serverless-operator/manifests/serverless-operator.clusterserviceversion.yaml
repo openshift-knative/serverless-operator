@@ -78,7 +78,7 @@ metadata:
     repository: https://github.com/openshift-knative/serverless-operator
     support: Red Hat
     olm.skipRange: '>1.37.4 <1.37.5'
-    operators.openshift.io/must-gather-image: registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:93dafef6f5250b3efbbfd4f396553db13e49ff000693d2606038b13757cf909c
+    operators.openshift.io/must-gather-image: registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:69a759192d8a2d7d9b081162fb43172745ae02de4d3e7f8dc7222be326d14a79
   labels:
     operatorframework.io/arch.amd64: supported
     operatorframework.io/arch.ppc64le: supported
@@ -1017,7 +1017,7 @@ spec:
                           - ALL
                 containers:
                   - name: knative-openshift
-                    image: registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:c82005b4a180d5881863c0ac04a751caf5b6cbc16048c3d79d13d9708de4f2c5
+                    image: registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:b62b4a2cb122e05bcd4af00cbd7bbdebb2d158db69b3a25a7cf597e36e56cf3f
                     imagePullPolicy: Always
                     readinessProbe:
                       httpGet:
@@ -1368,7 +1368,7 @@ spec:
     - name: "knative-operator"
       image: "registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:4c1f6435ff2c7f25dc3d9781899c03fca39305b14f10676c7a6ebee22f3644b8"
     - name: "knative-openshift"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:c82005b4a180d5881863c0ac04a751caf5b6cbc16048c3d79d13d9708de4f2c5"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:b62b4a2cb122e05bcd4af00cbd7bbdebb2d158db69b3a25a7cf597e36e56cf3f"
     - name: "knative-openshift-ingress"
       image: "registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:0ef10a4af9a40c8f8c868df933f123e5ec40db0ebab71d82da2361814ef459e7"
     - name: "IMAGE_queue-proxy"
@@ -1476,7 +1476,7 @@ spec:
     - name: "KAFKA_IMAGE_knative-kafka-storage-version-migrator__migrate"
       image: "registry.redhat.io/openshift-serverless-1/kn-eventing-migrate-rhel9@sha256:9d4085d842759e59031d5acb27f259840833e10148d08c091b7c1d2534dd5b5a"
     - name: "IMAGE_MUST_GATHER"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:93dafef6f5250b3efbbfd4f396553db13e49ff000693d2606038b13757cf909c"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-must-gather-rhel9@sha256:69a759192d8a2d7d9b081162fb43172745ae02de4d3e7f8dc7222be326d14a79"
     - name: "IMAGE_KN_CLIENT_CLI_ARTIFACTS"
       image: "registry.redhat.io/openshift-serverless-1/kn-client-cli-artifacts-rhel9@sha256:93948d7f997f598c4cf234c21e654253edbac11b2933fe0ee03c99918e67fa41"
   replaces: serverless-operator.v1.37.4
