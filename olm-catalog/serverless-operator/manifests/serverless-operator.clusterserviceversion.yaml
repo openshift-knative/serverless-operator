@@ -836,7 +836,7 @@ spec:
                 serviceAccountName: knative-operator
                 containers:
                   - name: knative-operator
-                    image: registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:4c1f6435ff2c7f25dc3d9781899c03fca39305b14f10676c7a6ebee22f3644b8
+                    image: registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:2f9ce5dd392294c6923f6d5c35db11b6385f0752999bfa94e6e8589e35e67e29
                     readinessProbe:
                       periodSeconds: 1
                       httpGet:
@@ -1215,7 +1215,7 @@ spec:
                 serviceAccountName: knative-openshift-ingress
                 containers:
                   - name: knative-openshift-ingress
-                    image: registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:0ef10a4af9a40c8f8c868df933f123e5ec40db0ebab71d82da2361814ef459e7
+                    image: registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:1de656f4f62dca0af1c10891f8dabc23d589775be18a0f08777e9618e5181aa7
                     imagePullPolicy: Always
                     ports:
                       - containerPort: 9090
@@ -1366,11 +1366,11 @@ spec:
         - knativeeventings.operator.knative.dev
   relatedImages:
     - name: "knative-operator"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:4c1f6435ff2c7f25dc3d9781899c03fca39305b14f10676c7a6ebee22f3644b8"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-openshift-kn-rhel9-operator@sha256:2f9ce5dd392294c6923f6d5c35db11b6385f0752999bfa94e6e8589e35e67e29"
     - name: "knative-openshift"
       image: "registry.redhat.io/openshift-serverless-1/serverless-kn-operator-rhel9@sha256:b62b4a2cb122e05bcd4af00cbd7bbdebb2d158db69b3a25a7cf597e36e56cf3f"
     - name: "knative-openshift-ingress"
-      image: "registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:0ef10a4af9a40c8f8c868df933f123e5ec40db0ebab71d82da2361814ef459e7"
+      image: "registry.redhat.io/openshift-serverless-1/serverless-ingress-rhel9@sha256:1de656f4f62dca0af1c10891f8dabc23d589775be18a0f08777e9618e5181aa7"
     - name: "IMAGE_queue-proxy"
       image: "registry.redhat.io/openshift-serverless-1/kn-serving-queue-rhel9@sha256:936eb6ce5b97fffe579ce37c5a1a83d120688accbe870756d676c482b8e2d0e9"
     - name: "IMAGE_activator"
