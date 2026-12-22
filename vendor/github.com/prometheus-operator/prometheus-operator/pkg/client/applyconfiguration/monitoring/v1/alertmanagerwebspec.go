@@ -16,15 +16,26 @@
 
 package v1
 
-// AlertmanagerWebSpecApplyConfiguration represents an declarative configuration of the AlertmanagerWebSpec type for use
+// AlertmanagerWebSpecApplyConfiguration represents a declarative configuration of the AlertmanagerWebSpec type for use
 // with apply.
+//
+// AlertmanagerWebSpec defines the web command line flags when starting Alertmanager.
 type AlertmanagerWebSpecApplyConfiguration struct {
-	WebConfigFileFieldsApplyConfiguration `json:",inline"`
-	GetConcurrency                        *uint32 `json:"getConcurrency,omitempty"`
-	Timeout                               *uint32 `json:"timeout,omitempty"`
+	WebConfigFileFieldsApplyConfiguration `json:""`
+	// getConcurrency defines the maximum number of GET requests processed concurrently. This corresponds to the
+	// Alertmanager's `--web.get-concurrency` flag.
+	GetConcurrency *uint32 `json:"getConcurrency,omitempty"`
+	// timeout for HTTP requests. This corresponds to the Alertmanager's
+	// `--web.timeout` flag.
+	Timeout *uint32 `json:"timeout,omitempty"`
+	// corsOrigin is a fully anchored regular expression matching the origins
+	// allowed to call the API from a browser. This corresponds to the
+	// Alertmanager's `--web.cors.origin` flag.
+	// It requires Alertmanager >= v0.34.2.
+	CORSOrigin *string `json:"corsOrigin,omitempty"`
 }
 
-// AlertmanagerWebSpecApplyConfiguration constructs an declarative configuration of the AlertmanagerWebSpec type for use with
+// AlertmanagerWebSpecApplyConfiguration constructs a declarative configuration of the AlertmanagerWebSpec type for use with
 // apply.
 func AlertmanagerWebSpec() *AlertmanagerWebSpecApplyConfiguration {
 	return &AlertmanagerWebSpecApplyConfiguration{}
@@ -34,7 +45,7 @@ func AlertmanagerWebSpec() *AlertmanagerWebSpecApplyConfiguration {
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the TLSConfig field is set to the value of the last call.
 func (b *AlertmanagerWebSpecApplyConfiguration) WithTLSConfig(value *WebTLSConfigApplyConfiguration) *AlertmanagerWebSpecApplyConfiguration {
-	b.TLSConfig = value
+	b.WebConfigFileFieldsApplyConfiguration.TLSConfig = value
 	return b
 }
 
@@ -42,7 +53,7 @@ func (b *AlertmanagerWebSpecApplyConfiguration) WithTLSConfig(value *WebTLSConfi
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the HTTPConfig field is set to the value of the last call.
 func (b *AlertmanagerWebSpecApplyConfiguration) WithHTTPConfig(value *WebHTTPConfigApplyConfiguration) *AlertmanagerWebSpecApplyConfiguration {
-	b.HTTPConfig = value
+	b.WebConfigFileFieldsApplyConfiguration.HTTPConfig = value
 	return b
 }
 
@@ -59,5 +70,13 @@ func (b *AlertmanagerWebSpecApplyConfiguration) WithGetConcurrency(value uint32)
 // If called multiple times, the Timeout field is set to the value of the last call.
 func (b *AlertmanagerWebSpecApplyConfiguration) WithTimeout(value uint32) *AlertmanagerWebSpecApplyConfiguration {
 	b.Timeout = &value
+	return b
+}
+
+// WithCORSOrigin sets the CORSOrigin field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the CORSOrigin field is set to the value of the last call.
+func (b *AlertmanagerWebSpecApplyConfiguration) WithCORSOrigin(value string) *AlertmanagerWebSpecApplyConfiguration {
+	b.CORSOrigin = &value
 	return b
 }
